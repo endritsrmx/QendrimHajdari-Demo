@@ -1,4 +1,11 @@
 import type { Metadata } from 'next';
+import { Phone } from 'lucide-react';
+import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Arrow } from '@/components/ui/Arrow';
+import { ButtonLink, PhoneButton, telHref } from '@/components/ui/Button';
+import { specialtyGroups } from '@/content/specialties';
+import { brand } from '@/config/brand';
+
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
@@ -12,9 +19,7 @@ import { Photo } from '@/components/ui/Photo';
 import { media } from '@/content/media';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
-import { ButtonLink } from '@/components/ui/Button';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
-import { BookingCta } from '@/components/home/BookingCta';
 import { treatments, getTreatmentBySlug, getTreatmentById } from '@/content/treatments';
 import { filterRenderable, isPublicStatus, isRenderable } from '@/lib/content';
 
@@ -46,8 +51,8 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="mt-6 space-y-4">
       {items.map((it, i) => (
-        <li key={i} className="flex gap-5 text-grey">
-          <span aria-hidden className="mt-[0.8em] h-px w-5 shrink-0 bg-bronze" />
+        <li key={i} className="flex gap-5 text-charcoal">
+          <span aria-hidden className="mt-[0.8em] h-px w-5 shrink-0 bg-teal" />
           <span>{it}</span>
         </li>
       ))}
@@ -59,8 +64,8 @@ function Block({ id, title, children, note }: { id: string; title: string; child
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-line py-12 first:border-t-0 first:pt-0 lg:py-16" data-reveal="fade">
       <h2 id={`${id}-title`} className="text-h3">{title}</h2>
-      <div className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-grey">{children}</div>
-      {note && <p className="mt-6 border-l border-bronze pl-4 text-[0.875rem] text-grey">{note}</p>}
+      <div className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal">{children}</div>
+      {note && <p className="mt-6 border-l border-teal pl-4 text-[0.875rem] text-charcoal">{note}</p>}
     </section>
   );
 }
@@ -77,6 +82,7 @@ export default async function TreatmentPage({ params }: Props) {
   const renderable = isRenderable(tr.status);
   const faqs = filterRenderable(tr.faq);
   const related = tr.related.map(getTreatmentById).filter((x): x is NonNullable<typeof x> => !!x && isRenderable(x.status));
+  const group = specialtyGroups.find((g) => (g.treatments as string[]).includes(tr.id));
   const url = absoluteUrl(locale, { pathname: '/treatments/[slug]', params: { slug: tr.slug[locale] } });
 
   return (
@@ -96,33 +102,38 @@ export default async function TreatmentPage({ params }: Props) {
       />
 
       {/* 1 · Treatment hero */}
-      <section aria-labelledby="page-title" className="bg-ivory pt-32 pb-16 lg:pt-44 lg:pb-24">
-        <div className="container-x">
+      <section aria-labelledby="page-title" className="relative overflow-hidden bg-white pt-28 pb-14 lg:pt-40 lg:pb-24">
+        <div aria-hidden className="absolute top-0 right-0 hidden h-full w-[38%] rounded-bl-[12rem] bg-tint lg:block" />
+        <div className="container-x relative">
           <div data-reveal="fade" data-reveal-start="top 100%">
             <Breadcrumbs items={[{ label: tn('treatments'), href: '/treatments' }, { label: tr.title[locale] }]} />
           </div>
           <div className="grid-12 mt-14 items-end gap-y-12 lg:mt-20">
             <div className="col-span-4 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-4" data-reveal="fade" data-reveal-start="top 100%">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2" data-reveal="fade" data-reveal-start="top 100%">
+                {group && <Eyebrow>{group.title[locale]}</Eyebrow>}
                 <StatusBadge status={tr.status} />
               </div>
               <h1 id="page-title" className="text-h1 mt-7 hyphens-auto break-words" lang={locale} data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
                 <span className="reveal-mask"><span>{tr.title[locale]}</span></span>
               </h1>
-              <p className="text-lead mt-8 max-w-2xl text-grey" data-reveal="fade" data-reveal-delay="0.35" data-reveal-start="top 100%">
+              <p className="text-lead mt-8 max-w-2xl text-charcoal" data-reveal="fade" data-reveal-delay="0.35" data-reveal-start="top 100%">
                 {tr.heroLead[locale]}
               </p>
               <div className="mt-10" data-reveal="fade" data-reveal-delay="0.5" data-reveal-start="top 100%">
-                <ButtonLink href="/book-appointment">{tc('bookConsultation')}</ButtonLink>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <ButtonLink href="/book-appointment">{tc('consult')}</ButtonLink>
+                  <PhoneButton label={tn('callAria', { phone: brand.phone })} />
+                </div>
               </div>
             </div>
-            <div className="col-span-4 aspect-[4/5] overflow-hidden lg:col-span-4 lg:col-start-9" data-reveal="image" data-reveal-delay="0.2" data-reveal-start="top 100%">
+            <div className={`col-span-4 aspect-[4/5] overflow-hidden bg-white shadow-[inset_0_0_0_1px_var(--color-line)] lg:col-span-4 lg:col-start-9 ${tr.heroPhoto ? 'arch' : 'rounded-[var(--radius-media)]'}`} data-reveal="image" data-reveal-delay="0.2" data-reveal-start="top 100%">
               {tr.heroPhoto ? (
-                <div className="relative h-full w-full bg-sand" data-reveal-zoom>
+                <div className="relative h-full w-full bg-tint" data-reveal-zoom>
                   <Photo photo={media[tr.heroPhoto]} locale={locale} priority sizes="(min-width: 1024px) 30vw, 92vw" />
                 </div>
               ) : (
-                <Illustration id={tr.illustration} label={tr.title[locale]} caption={tc('illustration')} />
+                <Illustration id={tr.illustration} label={tr.title[locale]} caption={tc('illustration')} tone="white" />
               )}
             </div>
           </div>
@@ -134,22 +145,32 @@ export default async function TreatmentPage({ params }: Props) {
           {/* sticky table of contents */}
           <nav aria-label={t('onThisPage')} className="col-span-4 hidden lg:col-span-3 lg:block">
             <div className="sticky top-32">
-              <p className="text-label text-grey">{t('onThisPage')}</p>
+              <p className="text-label text-charcoal">{t('onThisPage')}</p>
               <ol className="mt-6 space-y-1 border-l border-line">
                 {SECTION_KEYS.filter((k) => k !== 'faq' || faqs.length > 0).map((k) => (
                   <li key={k}>
-                    <a href={`#${k}`} className="-ml-px block border-l border-transparent py-1.5 pl-5 text-[0.875rem] text-grey transition-colors hover:border-slate hover:text-slate">
+                    <a href={`#${k}`} className="-ml-px block border-l border-transparent py-1.5 pl-5 text-[0.875rem] text-charcoal transition-colors hover:border-teal hover:text-teal">
                       {t(`sections.${k}`)}
                     </a>
                   </li>
                 ))}
               </ol>
+              <div className="on-dark mt-10 rounded-[var(--radius-card)] bg-navy p-6 text-ice">
+                <p className="font-serif text-[1.25rem] leading-snug text-white">{tc('consult')}</p>
+                <a href={telHref()} className="font-num mt-4 flex items-center gap-2 text-[0.9375rem] text-white hover:text-ice">
+                  <Phone aria-hidden className="size-4" strokeWidth={1.75} />
+                  {brand.phone}
+                </a>
+                <ButtonLink href="/book-appointment" variant="light" className="mt-5 w-full px-4 text-[0.875rem]">
+                  {tn('book')}
+                </ButtonLink>
+              </div>
             </div>
           </nav>
 
           <div className="col-span-4 lg:col-span-8 lg:col-start-5">
             {!renderable ? (
-              <p className="text-grey">{tc('contentInReview')}</p>
+              <p className="text-charcoal">{tc('contentInReview')}</p>
             ) : (
               <>
                 <Block id="intro" title={t('sections.intro')}><p>{tr.intro[locale]}</p></Block>
@@ -179,7 +200,7 @@ export default async function TreatmentPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="section-y bg-ivory">
+        <section aria-labelledby="related-title" className="section-y bg-mist">
           <div className="container-x">
             <h2 id="related-title" className="text-h2" data-reveal="text">{t('sections.related')}</h2>
             <ul className="mt-12 border-t border-line" data-reveal="stagger">
@@ -187,9 +208,12 @@ export default async function TreatmentPage({ params }: Props) {
                 <li key={r.id} data-reveal-item className="border-b border-line">
                   <Link
                     href={{ pathname: '/treatments/[slug]', params: { slug: r.slug[locale] } }}
-                    className="group flex items-center justify-between gap-6 py-7 transition-colors hover:bg-hover lg:px-4"
+                    className="group flex items-center justify-between gap-6 py-7 lg:px-4"
                   >
-                    <span className="text-h3">{r.title[locale]}</span>
+                    <span className="text-h3 transition-colors group-hover:text-teal">{r.title[locale]}</span>
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-teal shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors group-hover:bg-teal group-hover:text-white">
+                      <Arrow className="w-4" />
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -197,7 +221,6 @@ export default async function TreatmentPage({ params }: Props) {
           </div>
         </section>
       )}
-      <BookingCta />
     </>
   );
 }

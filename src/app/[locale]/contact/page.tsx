@@ -26,35 +26,35 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('contact') }]} />
-      <section className="bg-ivory pb-[var(--section-y)]">
+      <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x grid-12 gap-y-16">
           <aside className="col-span-4 lg:col-span-4">
             <h2 className="text-h3">{t('direct')}</h2>
             <dl className="mt-8 space-y-6 text-[0.9375rem]">
               <div>
-                <dt className="text-label text-grey">{tc('phone')}</dt>
+                <dt className="text-label text-charcoal">{tc('phone')}</dt>
                 <dd className="mt-1">
                   {brand.phone ? (
                     <a className="link-underline-static tap-area tabular-nums" href={`tel:${brand.phone.replace(/\s/g, '')}`}>{brand.phone}</a>
                   ) : (
-                    <span className="text-grey">{tc('toBeConfirmed')}</span>
+                    <span className="text-charcoal">{tc('toBeConfirmed')}</span>
                   )}
                 </dd>
               </div>
               <div>
-                <dt className="text-label text-grey">{tc('email')}</dt>
+                <dt className="text-label text-charcoal">{tc('email')}</dt>
                 <dd className="mt-1">
                   {brand.email ? (
                     <a className="link-underline-static" href={`mailto:${brand.email}`}>{brand.email}</a>
                   ) : (
-                    <span className="text-grey">{tc('toBeConfirmed')}</span>
+                    <span className="text-charcoal">{tc('toBeConfirmed')}</span>
                   )}
                 </dd>
               </div>
               {locations.map((l) => (
                 <div key={l.id} className="border-t border-line pt-6">
                   <dt className="font-medium">{l.name}</dt>
-                  <dd className="mt-1 text-grey">
+                  <dd className="mt-1 text-charcoal">
                     {l.address ?? tc('addressPending')}
                     <br />
                     {l.city[locale]}, {l.country[locale]}

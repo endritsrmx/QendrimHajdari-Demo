@@ -52,14 +52,14 @@
   },
   "nav": {
     "home": "Ballina",
-    "about": "Rreth meje",
-    "treatments": "Shërbimet",
-    "locations": "Klinikat",
+    "about": "Rreth mjekut",
+    "treatments": "Trajtimet",
+    "locations": "Lokacionet",
     "results": "Rezultatet",
     "testimonials": "Përvojat e pacientëve",
     "faq": "Pyetjet e shpeshta",
     "contact": "Kontakt",
-    "book": "Rezervo termin",
+    "book": "Konsultohuni me mjekun",
     "privacy": "Privatësia",
     "legal": "Informacione ligjore",
     "menu": "Menyja",
@@ -72,10 +72,14 @@
     "switchTo": "Ndrysho gjuhën në {language}",
     "skip": "Kalo te përmbajtja",
     "breadcrumb": "Shtegu i navigimit",
-    "homeLink": "Qëndrim Hajdari – ballina"
+    "homeLink": "Qëndrim Hajdari – ballina",
+    "allTreatments": "Të gjitha trajtimet",
+    "specialtiesMenu": "Trajtimet sipas nyjes",
+    "call": "Telefononi",
+    "callAria": "Telefononi Dr. Qëndrim Hajdari në {phone}"
   },
   "common": {
-    "bookConsultation": "Rezervo një konsultë",
+    "bookConsultation": "Konsultohuni me mjekun",
     "bookAppointment": "Rezervo një termin",
     "exploreTreatments": "Shiko shërbimet",
     "exploreTreatment": "Lexo më shumë",
@@ -109,84 +113,95 @@
     "backToTop": "Kthehu lart",
     "notPublished": "E papublikuar",
     "kosovo": "Kosovë",
-    "addressPending": "Adresa do të konfirmohet"
+    "addressPending": "Adresa do të konfirmohet",
+    "consult": "Konsultohuni me mjekun",
+    "call": "Telefononi",
+    "cities": "Prishtinë & Gjilan",
+    "quickActions": "Veprime të shpejta",
+    "specialty": "Ortoped & Traumatolog"
   },
   "home": {
     "hero": {
-      "eyebrow": "Ortopedi dhe traumatologji",
-      "line1": "Kujdes me përkushtim.",
-      "line2": "Lëvizje me besim",
-      "sub": "Kujdes ortopedik dhe traumatologjik, me fokus në dëmtimet e gjurit, trajtimin e nyjeve dhe mjekësinë sportive.",
-      "primary": "Rezervo një konsultë",
-      "secondary": "Shiko shërbimet",
+      "kicker": "Ortoped & Traumatolog",
+      "line1": "Saktësi në ortopedi.",
+      "line2": "Besim në çdo lëvizje.",
+      "sub": "Kujdes ortopedik dhe traumatologjik me fokus te gjuri, nyjet dhe lëndimet sportive – me shpjegime të qarta dhe vendime të marra së bashku.",
       "locations": "Konsulta në Prishtinë dhe Gjilan",
+      "portraitAlt": "Dr. Qëndrim Hajdari",
       "scroll": "Lëviz poshtë"
     },
-    "trust": {
-      "eyebrow": "Qasje personale ndaj kujdesit ortopedik",
-      "title": "Në fokus: lëvizshmëria dhe mirëqenia juaj",
-      "text": "Çdo pyetje ortopedike meriton kohë dhe një shpjegim të qartë. Qëllimi është të kuptojmë saktë ankesat tuaja, të shpjegojmë me transparencë mundësitë dhe të marrim së bashku vendime që i përshtaten jetës, aktivitetit dhe qëllimeve tuaja."
+    "doctor": {
+      "kicker": "Mjeku",
+      "title": "Dr. Qëndrim Hajdari",
+      "lead": "I përkushtuar ndaj kujdesit ortopedik dhe vendimeve të përqendruara te pacienti.",
+      "text": "Çdo pyetje ortopedike meriton kohë dhe një shpjegim të qartë. Qëllimi është të kuptojmë saktë ankesat tuaja, të shpjegojmë me transparencë mundësitë dhe të marrim së bashku vendime që i përshtaten jetës, aktivitetit dhe qëllimeve tuaja.",
+      "more": "Më shumë për mjekun",
+      "factLocations": "Lokacione",
+      "factLocationsText": "Royal Medical në Prishtinë dhe Ortopedia Dora në Gjilan",
+      "factAreas": "Fusha trajtimi",
+      "factAreasText": "Nga lëndimet e gjurit deri te traumatologjia dhe mjekësia sportive",
+      "pillarsLabel": "Fushat kryesore"
     },
-    "about": {
-      "eyebrow": "Rreth mjekut",
-      "title": "Njihuni me Dr. Qëndrim Hajdari",
-      "subtitle": "I përkushtuar ndaj kujdesit ortopedik dhe vendimeve të përqendruara te pacienti."
-    },
-    "treatments": {
-      "eyebrow": "Fushat e trajtimit",
-      "title": "Kujdes i specializuar për çdo hap përpara",
+    "specialties": {
+      "kicker": "Trajtimet",
+      "title": "Trajtim i specializuar, nyje pas nyje.",
       "lead": "Fusha tematike në ortopedi, traumatologji dhe mjekësi sportive. Gama konkrete e trajtimeve konfirmohet individualisht.",
-      "all": "Të gjitha shërbimet",
-      "carouselLabel": "Fushat e trajtimit"
+      "all": "Të gjitha trajtimet",
+      "tabsLabel": "Fushat sipas nyjes",
+      "read": "Lexo më shumë",
+      "topicsCount": "{count, plural, one {# temë} other {# tema}}"
+    },
+    "journey": {
+      "kicker": "Rruga e pacientit",
+      "title": "Nga diagnoza te rikthimi aktiv",
+      "note": "Një shembull se si organizohet zakonisht konsulta e parë – jo një zotim për një trajtim të caktuar.",
+      "steps": {
+        "1": {
+          "title": "Diagnostikë",
+          "text": "Anamnezë e kujdesshme, ekzaminim klinik dhe – kur është e nevojshme – imazheri si MRI ose radiografi."
+        },
+        "2": {
+          "title": "Plan individual trajtimi",
+          "text": "Mundësitë, përfitimet dhe rreziqet shpjegohen qartë – vendimi merret së bashku."
+        },
+        "3": {
+          "title": "Trajtim konservativ ose kirurgjik",
+          "text": "Fizioterapi dhe trajtim konservativ, ose kirurgji kur është e indikuar – me teknikë artroskopike aty ku është e përshtatshme."
+        },
+        "4": {
+          "title": "Rehabilitim i shoqëruar",
+          "text": "Rikuperimi planifikohet hap pas hapi dhe përshtatet sipas progresit – pa afate të garantuara."
+        }
+      }
+    },
+    "insights": {
+      "kicker": "Praktika",
+      "title": "Saktësi në sallën e operacionit dhe në trajnim.",
+      "lead": "Pamje nga puna e përditshme: ekipi kirurgjikal, salla e operacionit dhe trajnimi praktik në artroplastikën e gjurit."
+    },
+    "testimonials": {
+      "eyebrow": "Përvojat e pacientëve",
+      "title": "Me fjalët e tyre"
+    },
+    "contact": {
+      "kicker": "Lokacionet & kontakti",
+      "title": "Dy lokacione, i njëjti standard kujdesi.",
+      "lead": "Konsulta në Prishtinë dhe Gjilan. Telefononi direkt ose dërgoni një kërkesë – do t’ju kontaktojmë sa më shpejt.",
+      "callTitle": "Telefononi direkt",
+      "formTitle": "Dërgoni një kërkesë"
     },
     "philosophy": {
       "eyebrow": "Si merren vendimet",
       "title": "Çdo pacient. Çdo lëvizje. Çdo vendim ka rëndësi"
     },
     "locations": {
-      "eyebrow": "Klinikat",
+      "eyebrow": "Lokacionet",
       "title": "Kujdes në dy lokacione",
       "lead": "Konsulta në Prishtinë dhe Gjilan. Zgjidhni lokacionin që ju përshtatet më mirë."
-    },
-    "journey": {
-      "eyebrow": "Rruga e pacientit",
-      "title": "Rruga juaj drejt kujdesit ortopedik të personalizuar",
-      "note": "Një shembull se si organizohet zakonisht konsulta e parë – jo një zotim për një trajtim të caktuar.",
-      "steps": {
-        "1": {
-          "title": "Zgjidhni klinikën",
-          "text": "Prishtinë apo Gjilan – zgjidhni klinikën më të përshtatshme për ju."
-        },
-        "2": {
-          "title": "Rezervoni konsultën",
-          "text": "Rezervoni online sapo të jetë e mundur, ose na shkruani përmes formularit të kontaktit."
-        },
-        "3": {
-          "title": "Vlerësimi mjekësor",
-          "text": "Anamneza, ekzaminimi klinik dhe, kur është e indikuar, imazheria."
-        },
-        "4": {
-          "title": "Diskutimi i planit të trajtimit",
-          "text": "Mundësitë, përfitimet dhe rreziqet shpjegohen qartë – vendimi merret së bashku."
-        }
-      }
-    },
-    "testimonials": {
-      "eyebrow": "Përvojat e pacientëve",
-      "title": "Me fjalët e tyre"
-    },
-    "education": {
-      "eyebrow": "Informim për pacientët",
-      "title": "Të kuptojmë shëndetin tuaj ortopedik"
-    },
-    "cta": {
-      "title": "Hapi juaj i radhës fillon me një bisedë",
-      "sub": "Rezervoni një konsultë ortopedike në klinikën që preferoni.",
-      "button": "Rezervo një termin"
     }
   },
   "about": {
-    "eyebrow": "Rreth meje",
+    "eyebrow": "Rreth mjekut",
     "title": "Dr. Qëndrim Hajdari",
     "lead": "Ortopedi dhe traumatologji, me fokus në dëmtimet e gjurit, trajtimin e nyjeve dhe mjekësinë sportive",
     "introTitle": "Prezantim personal",
@@ -346,11 +361,5 @@
     "rights": "Të gjitha të drejtat e rezervuara.",
     "instagram": "Instagram",
     "writeUs": "Dërgoni një mesazh"
-  },
-  "intro": {
-    "acl": "Ligamenti i kryqëzuar",
-    "aclShort": "LKA",
-    "meniscus": "Menisku",
-    "cartilage": "Kërci"
   }
 }

@@ -77,7 +77,7 @@ export function TreatmentCarousel({ cards, label }: { cards: CarouselCard[]; lab
               className="min-w-0 shrink-0 grow-0 basis-[84%] sm:basis-[46%] lg:basis-[31%] wide:basis-[28%]"
               onFocusCapture={() => embla?.scrollTo(Math.min(i, (embla?.scrollSnapList().length ?? 1) - 1))}
             >
-              <article className="group relative flex h-full flex-col bg-ivory">
+              <article className="group relative flex h-full flex-col bg-mist">
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <div className="h-full w-full">
                     <Illustration id={card.illustration} label={card.title} caption={t('illustration')} tone="white" />
@@ -85,16 +85,16 @@ export function TreatmentCarousel({ cards, label }: { cards: CarouselCard[]; lab
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   {card.badge && (
-                    <p className="mb-3 inline-flex items-center gap-2 text-[0.75rem] text-bronze-deep">
-                      <span aria-hidden className="size-1.5 rounded-full bg-bronze" />
+                    <p className="mb-3 inline-flex items-center gap-2 text-[0.75rem] text-teal">
+                      <span aria-hidden className="size-1.5 rounded-full bg-teal" />
                       {card.badge}
                     </p>
                   )}
                   <h3 className="text-h3">{card.title}</h3>
-                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-grey">{card.text}</p>
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-charcoal">{card.text}</p>
                   <Link
                     href={{ pathname: '/treatments/[slug]', params: { slug: card.slug } }}
-                    className="mt-auto inline-flex min-h-11 items-center gap-3 pt-6 text-[0.8125rem] font-medium text-slate after:absolute after:inset-0 after:content-['']"
+                    className="mt-auto inline-flex min-h-11 items-center gap-3 pt-6 text-[0.8125rem] font-medium text-navy after:absolute after:inset-0 after:content-['']"
                     draggable={false}
                   >
                     <span className="link-underline">{t('exploreTreatment')}</span>
@@ -108,16 +108,16 @@ export function TreatmentCarousel({ cards, label }: { cards: CarouselCard[]; lab
 
       <div className="mt-10 flex items-center justify-between gap-6">
         <div className="flex flex-1 items-center gap-6">
-          <span className="text-[0.75rem] font-medium text-slate tabular-nums">
+          <span className="text-[0.75rem] font-medium text-navy tabular-nums">
             {String(index + 1).padStart(2, '0')} / {String(Math.max(snaps, 1)).padStart(2, '0')}
           </span>
           <div className="relative h-px max-w-xs flex-1 bg-line" aria-hidden>
             <div
-              className="absolute inset-0 origin-left bg-slate transition-transform duration-300 ease-[var(--ease-in-out)]"
+              className="absolute inset-0 origin-left bg-navy transition-transform duration-300 ease-[var(--ease-in-out)]"
               style={{ transform: `scaleX(${progress})` }}
             />
           </div>
-          <p id="carousel-hint" className="hidden text-[0.75rem] text-grey lg:block">
+          <p id="carousel-hint" className="hidden text-[0.75rem] text-charcoal lg:block">
             {t('dragHint')}
           </p>
         </div>
@@ -128,7 +128,7 @@ export function TreatmentCarousel({ cards, label }: { cards: CarouselCard[]; lab
             disabled={!canPrev}
             aria-label={t('previous')}
             className={cn(
-              'group inline-flex size-12 items-center justify-center rounded-full border border-slate text-slate transition-colors hover:bg-slate hover:text-white disabled:border-line disabled:text-line disabled:hover:bg-transparent',
+              'group inline-flex size-12 items-center justify-center rounded-full border border-navy text-navy transition-colors hover:bg-navy hover:text-white disabled:border-line disabled:text-line disabled:hover:bg-transparent',
             )}
           >
             <Arrow direction="left" className="w-5" />
@@ -138,7 +138,7 @@ export function TreatmentCarousel({ cards, label }: { cards: CarouselCard[]; lab
             onClick={() => embla?.scrollNext()}
             disabled={!canNext}
             aria-label={t('next')}
-            className="pressable group inline-flex size-12 items-center justify-center rounded-full border border-slate text-slate hover:bg-slate hover:text-white disabled:border-line disabled:text-line disabled:hover:bg-transparent"
+            className="pressable group inline-flex size-12 items-center justify-center rounded-full border border-navy text-navy hover:bg-navy hover:text-white disabled:border-line disabled:text-line disabled:hover:bg-transparent"
           >
             <Arrow className="w-5" />
           </button>

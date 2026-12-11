@@ -4,9 +4,9 @@ import Link from 'next/link';
 export default function GlobalNotFound() {
   return (
     <html lang="sq">
-      <body className="flex min-h-svh items-center bg-ivory text-slate">
+      <body className="flex min-h-svh items-center bg-mist text-navy">
         <main className="container-x py-24">
-          <p className="text-label text-grey">404</p>
+          <p className="text-label text-charcoal">404</p>
           <h1 className="text-h1 mt-6">Faqja nuk u gjet / Page not found</h1>
           <p className="mt-8 flex gap-8">
             <Link href="/sq" className="link-underline-static">Ballina</Link>

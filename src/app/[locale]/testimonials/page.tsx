@@ -26,12 +26,12 @@ export default async function TestimonialsPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('testimonials') }]} />
-      <section className="bg-ivory pb-[var(--section-y)]">
+      <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x">
           {items.length > 0 ? (
             <TestimonialSlider label={t('title')} items={items.map((x) => ({ id: x.id, quote: x.quote[l], attribution: x.attribution[l] }))} />
           ) : (
-            <p className="text-h3 max-w-3xl text-grey">{t('empty')}</p>
+            <p className="text-h3 max-w-3xl text-charcoal">{t('empty')}</p>
           )}
         </div>
       </section>

@@ -20,7 +20,6 @@ const num = (v: string | undefined, fallback: number) => {
 
 /** Curves from the design tokens in globals.css (--ease-out / --ease-in-out). */
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
 
 /**
  * Above-the-fold reveals play while the page is still loading and hydrating.
@@ -41,7 +40,7 @@ function revealWithWaapi(el: HTMLElement, type: string | undefined, delay: numbe
       );
       return true;
     case 'image': {
-      el.animate([{ clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }], opts(P.revealImage.duration, 0, EASE_IN_OUT));
+      el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], opts(P.revealImage.duration));
       el.querySelector<HTMLElement>('[data-reveal-zoom]')?.animate(
         [{ transform: `scale(${P.revealImage.zoomFrom})` }, { transform: 'none' }],
         opts(P.revealImage.duration + 0.3),
@@ -96,11 +95,11 @@ function initReveals(root: ParentNode) {
       }
       case 'image': {
         const zoom = el.querySelector<HTMLElement>('[data-reveal-zoom]');
-        gsap.set(el, { clipPath: 'inset(100% 0% 0% 0%)' });
+        gsap.set(el, { opacity: 0, y: 24 });
         if (zoom) gsap.set(zoom, { scale: P.revealImage.zoomFrom });
         tween = () => {
           const tl = gsap.timeline({ delay });
-          tl.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: P.revealImage.duration, ease: P.revealImage.ease });
+          tl.to(el, { opacity: 1, y: 0, duration: P.revealImage.duration, ease: P.revealImage.ease });
           if (zoom) tl.to(zoom, { scale: 1, duration: P.revealImage.duration + 0.3, ease: 'power2.out' }, 0);
           return tl;
         };

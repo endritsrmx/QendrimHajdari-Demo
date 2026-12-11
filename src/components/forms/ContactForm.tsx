@@ -88,7 +88,7 @@ export function ContactForm({ defaultLocation }: { defaultLocation?: string }) {
           <p
             className={cn(
               'border-l-2 bg-white px-5 py-4 text-[0.9375rem]',
-              msg.tone === 'ok' ? 'border-slate text-slate' : 'border-alert text-alert',
+              msg.tone === 'ok' ? 'border-navy text-navy' : 'border-alert text-alert',
             )}
           >
             {msg.text}
@@ -188,17 +188,17 @@ export function ContactForm({ defaultLocation }: { defaultLocation?: string }) {
       </Field>
 
       <div>
-        <label className="flex cursor-pointer items-start gap-4 text-[0.9375rem] text-grey">
+        <label className="flex cursor-pointer items-start gap-4 text-[0.9375rem] text-charcoal">
           <input
             type="checkbox"
             aria-invalid={!!errors.privacy}
             aria-describedby={errors.privacy ? 'privacy-error' : undefined}
-            className="mt-1 size-5 shrink-0 cursor-pointer accent-[var(--color-slate)]"
+            className="mt-1 size-5 shrink-0 cursor-pointer accent-[var(--color-navy)]"
             {...register('privacy')}
           />
           <span>
             {t('form.privacy')}{' '}
-            <Link href="/privacy" className="link-underline-static text-slate">
+            <Link href="/privacy" className="link-underline-static text-navy">
               {t('form.privacyLink')}
             </Link>
           </span>

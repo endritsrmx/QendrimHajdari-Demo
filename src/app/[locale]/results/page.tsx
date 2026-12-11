@@ -35,12 +35,12 @@ export default async function ResultsPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('results') }]} />
-      <section className="bg-ivory pb-[var(--section-y)]">
+      <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x max-w-4xl">
-          <div className="border border-dashed border-bronze-deep/50 bg-white/60 p-8 lg:p-12">
-            <p className="text-label text-bronze-deep">{tc('notPublished')}</p>
-            <p className="mt-5 text-grey">{t('notice')}</p>
-            <p className="mt-8 text-h3 text-grey">{t('empty')}</p>
+          <div className="border border-dashed border-teal/50 bg-white/60 p-8 lg:p-12">
+            <p className="text-label text-teal">{tc('notPublished')}</p>
+            <p className="mt-5 text-charcoal">{t('notice')}</p>
+            <p className="mt-8 text-h3 text-charcoal">{t('empty')}</p>
           </div>
           <MedicalNotice className="mt-14" />
         </div>

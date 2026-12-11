@@ -22,8 +22,8 @@ export async function Philosophy({ headingLevel = 2 }: { headingLevel?: 2 | 3 })
           {t('title')}
         </H>
         <div className="grid-12 mt-16 gap-y-12 lg:mt-24">
-          <div className="relative col-span-4 aspect-[4/5] overflow-hidden lg:col-span-5" data-reveal="image">
-            <div className="relative h-full w-full bg-slate" data-reveal-zoom>
+          <div className="arch relative col-span-4 aspect-[4/5] overflow-hidden lg:col-span-5" data-reveal="image">
+            <div className="relative h-full w-full bg-navy" data-reveal-zoom>
               <Photo photo={media.surgeryInProgress} locale={locale} sizes="(min-width: 1024px) 40vw, 92vw" />
             </div>
           </div>
@@ -36,9 +36,9 @@ export async function Philosophy({ headingLevel = 2 }: { headingLevel?: 2 | 3 })
           >
             {items.map((p) => (
               <li key={p.number} data-reveal-item className="relative border-l border-line py-8 pl-8 lg:pl-12">
-                <span aria-hidden className="absolute top-8 -left-px h-10 w-px bg-bronze" />
+                <span aria-hidden className="absolute top-8 -left-px h-10 w-px bg-teal" />
                 <Hi className="text-h3">{p.title[locale]}</Hi>
-                <p className="mt-4 max-w-md text-grey">{p.text[locale]}</p>
+                <p className="mt-4 max-w-md text-charcoal">{p.text[locale]}</p>
                 <StatusBadge status={p.status} className="mt-4" />
               </li>
             ))}

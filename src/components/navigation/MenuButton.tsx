@@ -16,7 +16,7 @@ export const MenuButton = forwardRef<
       aria-expanded={open}
       aria-controls={controls}
       aria-label={label}
-      className={cn('group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 text-slate', className)}
+      className={cn('group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 text-navy', className)}
     >
       <span className="hidden text-[0.75rem] font-medium lg:inline">{text}</span>
       <svg viewBox="0 0 28 28" className="size-7" aria-hidden>

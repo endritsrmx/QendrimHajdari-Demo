@@ -9,8 +9,8 @@ export async function StatusBadge({ status, className }: { status: ContentStatus
   const t = await getTranslations('common');
   const label = status === 'draft' ? t('statusDraft') : t('statusReview');
   return (
-    <span className={cn('inline-flex items-center gap-2 text-[0.8125rem] text-bronze-deep', className)}>
-      <span aria-hidden className="size-1.5 rounded-full bg-bronze" />
+    <span className={cn('inline-flex items-center gap-2 text-[0.8125rem] text-teal', className)}>
+      <span aria-hidden className="size-1.5 rounded-full bg-teal" />
       {label}
     </span>
   );

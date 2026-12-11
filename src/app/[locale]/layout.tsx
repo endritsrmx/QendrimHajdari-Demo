@@ -9,7 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { RouteFocus } from '@/components/layout/RouteFocus';
-import { MobileBookingBar } from '@/components/layout/MobileBookingBar';
+import { QuickBar } from '@/components/layout/QuickBar';
 import { MotionProvider } from '@/components/animations/MotionProvider';
 
 export function generateStaticParams() {
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F7F4EE',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
@@ -37,7 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const CLIENT_NAMESPACES = ['nav', 'common', 'booking', 'contact'] as const;
 
 // Runs before paint: enables reveal states only when motion is allowed (content stays visible without JS).
-const MOTION_SCRIPT = `try{var d=document.documentElement,r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('motion')}if(/^\\/(sq|en)\\/?$/.test(location.pathname)){d.classList.add('intro-pending');var s=null;try{s=sessionStorage.getItem('qh-intro-seen')}catch(e){}if(r){d.classList.add('intro-reduced')}else if(s==='1'){d.classList.add('intro-short')}}}catch(e){}`;
+// The home intro plays once per session and never under reduced motion.
+const MOTION_SCRIPT = `try{var d=document.documentElement,r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('motion')}if(!r&&/^\\/(sq|en)\\/?$/.test(location.pathname)){var s=null;try{s=sessionStorage.getItem('qh-intro-seen')}catch(e){}if(s!=='1'){d.classList.add('intro-pending')}}}catch(e){}`;
 
 export default async function LocaleLayout({
   children,
@@ -58,8 +59,8 @@ export default async function LocaleLayout({
     <html lang={locale} dir="ltr" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
-        <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
@@ -71,7 +72,7 @@ export default async function LocaleLayout({
             </main>
           </ViewTransition>
           <Footer />
-          <MobileBookingBar />
+          <QuickBar />
           <MotionProvider />
           <RouteFocus />
         </NextIntlClientProvider>

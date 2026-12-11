@@ -8,7 +8,6 @@ import { PageHero } from '@/components/layout/PageHero';
 import { Accordion } from '@/components/ui/Accordion';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
-import { BookingCta } from '@/components/home/BookingCta';
 import { generalFaq } from '@/content/faq';
 import { treatments } from '@/content/treatments';
 import { filterRenderable, isPublicStatus } from '@/lib/content';
@@ -53,7 +52,7 @@ export default async function FaqPage({ params }: Props) {
         ]}
       />
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('faq') }]} />
-      <section className="bg-ivory pb-[var(--section-y)]">
+      <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x grid-12 gap-y-16">
           <div className="col-span-4 lg:col-span-3">
             <h2 className="text-h3">{t('general')}</h2>
@@ -67,7 +66,7 @@ export default async function FaqPage({ params }: Props) {
               <div className="col-span-4 space-y-12 lg:col-span-8 lg:col-start-5">
                 {byTreatment.map(({ tr, faqs }) => (
                   <div key={tr.id}>
-                    <p className="text-label mb-4 text-grey">{tr.title[locale]}</p>
+                    <p className="text-label mb-4 text-charcoal">{tr.title[locale]}</p>
                     <Accordion items={toItems(faqs)} />
                   </div>
                 ))}
@@ -77,7 +76,6 @@ export default async function FaqPage({ params }: Props) {
           <MedicalNotice className="col-span-4 lg:col-span-8 lg:col-start-5" />
         </div>
       </section>
-      <BookingCta />
     </>
   );
 }

@@ -1,23 +1,30 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import gsap from 'gsap';
-import { CustomEase } from 'gsap/CustomEase';
 import { Link, usePathname } from '@/i18n/navigation';
-import { menuNav } from '@/config/navigation';
-import { locations } from '@/config/locations';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { prefersReducedMotion } from '@/components/animations/presets';
+import { PhoneButton, buttonClass } from '@/components/ui/Button';
+import { Arrow } from '@/components/ui/Arrow';
+import { specialtyGroups, treatmentShortTitles } from '@/content/specialties';
+import { treatmentSlugs } from '@/content/treatment-slugs';
+import { brand } from '@/config/brand';
 import { cn } from '@/lib/cn';
-
-gsap.registerPlugin(CustomEase);
-// --ease-drawer token (iOS-like sheet) for the entrance, a soft in-out for the lift on close
-CustomEase.create('qh-drawer', '0.32, 0.72, 0, 1');
-CustomEase.create('qh-curtain-up', 'M0,0 C0.5,0 0.2,1 1,1');
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
+const LINKS = [
+  { href: '/', key: 'home' },
+  { href: '/about', key: 'about' },
+  { href: '/locations', key: 'locations' },
+  { href: '/faq', key: 'faq' },
+  { href: '/contact', key: 'contact' },
+] as const;
+
+/**
+ * Mobile / tablet menu: a white sheet under the header. Opacity + transform only.
+ * Escape closes, focus is trapped in the header (toggle + sheet), page content is inert.
+ */
 export function MenuOverlay({
   id,
   open,
@@ -27,79 +34,33 @@ export function MenuOverlay({
   id: string;
   open: boolean;
   onClose: () => void;
-  /** element containing the overlay AND the toggle button – focus is trapped inside */
   trapId: string;
 }) {
   const t = useTranslations('nav');
-  const locale = useLocale();
+  const tc = useTranslations('common');
+  const locale = useLocale() as 'sq' | 'en';
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
-  const firstRender = useRef(true);
+  // keep mounted during the exit transition
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(false);
 
-  // Open / close animation
+  // open: mount first, then flip to the shown state on the next frame (enter transition)
+  if (open && !mounted) setMounted(true);
+  if (!open && shown) setShown(false);
+
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (firstRender.current) {
-      firstRender.current = false;
-      if (!open) return;
-    }
-    const items = root.querySelectorAll('[data-menu-item]');
-    const reduced = prefersReducedMotion();
-    gsap.killTweensOf([root, items]);
     if (open) {
-      // Interrupted close? Continue from the on-screen value instead of restarting (no jump).
-      const fromHidden = root.hidden;
-      root.hidden = false;
-      if (reduced) {
-        gsap.set(root, { clipPath: 'inset(0% 0% 0% 0%)' });
-        gsap.set(items, { y: 0 });
-        gsap.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' });
-      } else {
-        if (fromHidden) {
-          gsap.set(root, { clipPath: 'inset(0% 0% 100% 0%)' });
-          gsap.set(items, { y: 28, opacity: 0 });
-        }
-        // curtain drops with the drawer curve; links follow while it settles
-        gsap.to(root, {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: fromHidden ? 0.75 : 0.4,
-          ease: 'qh-drawer',
-        });
-        gsap.to(items, {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: 'power3.out',
-          stagger: fromHidden ? 0.045 : 0,
-          delay: fromHidden ? 0.22 : 0,
-        });
-      }
-      // focus first link
-      requestAnimationFrame(() => root.querySelector<HTMLElement>('[data-menu-item] a')?.focus());
-    } else {
-      if (reduced) {
-        gsap.to(root, { opacity: 0, duration: 0.15, ease: 'power2.out', onComplete: () => {
-          root.hidden = true;
-          gsap.set(root, { opacity: 1 });
-        } });
-      } else {
-        // links fade first (fast), then the curtain lifts – exit shorter than entrance
-        gsap.to(items, { y: -12, opacity: 0, duration: 0.2, ease: 'power2.out', stagger: { each: 0.02, from: 'end' } });
-        gsap.to(root, {
-          clipPath: 'inset(0% 0% 100% 0%)',
-          duration: 0.55,
-          delay: 0.12,
-          ease: 'qh-curtain-up',
-          onComplete: () => {
-            root.hidden = true;
-          },
-        });
-      }
+      const raf = requestAnimationFrame(() => {
+        setShown(true);
+        rootRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
+      });
+      return () => cancelAnimationFrame(raf);
     }
+    const timer = window.setTimeout(() => setMounted(false), 320);
+    return () => window.clearTimeout(timer);
   }, [open]);
 
-  // ESC + focus trap
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -127,58 +88,76 @@ export function MenuOverlay({
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose, trapId]);
 
+  if (!mounted) return null;
+
   return (
     <div
       ref={rootRef}
       id={id}
-      hidden
-      className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ivory"
-      style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+      className={cn(
+        'fixed inset-x-0 top-0 bottom-0 z-40 overflow-y-auto overscroll-contain bg-white pt-[4.5rem] transition-[opacity,transform] duration-300 ease-[var(--ease-drawer)] lg:pt-[5.25rem]',
+        shown ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0',
+      )}
     >
-      <div role="dialog" aria-label={t('menu')} className="flex min-h-full flex-col">
-        <div className="container-x grid flex-1 grid-cols-1 content-center gap-8 pt-24 pb-8 lg:grid-cols-12 lg:gap-12 lg:pt-28 lg:pb-12">
-          <nav aria-label={t('mainNav')} className="lg:col-span-8">
-            <ol className="flex flex-col">
-              {menuNav.map((item) => {
-                const active = pathname === item.href;
-                return (
-                  <li key={item.href} data-menu-item className="border-b border-line first:border-t">
-                    <Link
-                      href={item.href}
-                      onClick={onClose}
-                      aria-current={active ? 'page' : undefined}
-                      className="group flex items-baseline py-[max(0.5rem,1.1vh)]"
-                    >
-                      <span
-                        className={cn(
-                          'font-serif text-[clamp(1.75rem,min(6vh,4.4vw),4.25rem)] leading-[1.08] transition-colors duration-200 ease-[ease] group-hover:text-bronze-deep',
-                          active ? 'text-bronze-deep' : 'text-slate',
-                        )}
-                      >
-                        {t(item.key)}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-          <div className="flex flex-col justify-end gap-6 lg:col-span-3 lg:col-start-10 lg:gap-10" data-menu-item>
-            <div>
-              <p className="text-label mb-3 text-grey">{t('language')}</p>
-              <LanguageSwitcher />
-            </div>
-            <div className="grid grid-cols-2 gap-6 lg:grid-cols-1">
-              {locations.map((l) => (
-                <div key={l.id} className="border-t border-line pt-3 text-[0.875rem] leading-relaxed lg:pt-4">
-                  <p className="font-medium text-slate">{l.name}</p>
-                  <p className="text-grey">
-                    {l.city[locale]}, {l.country[locale]}
-                  </p>
-                </div>
-              ))}
-            </div>
+      <div role="dialog" aria-label={t('menu')} className="container-x flex min-h-full flex-col pt-6 pb-10">
+        <nav aria-label={t('mainNav')}>
+          <p className="text-kicker text-teal">{t('treatments')}</p>
+          <div className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {specialtyGroups.map((g) => (
+              <div key={g.id}>
+                <p className="font-serif text-[1.25rem] text-navy">{g.title[locale]}</p>
+                <ul className="mt-1.5">
+                  {g.treatments.map((tid) => {
+                    const slug = treatmentSlugs[tid][locale];
+                    return (
+                      <li key={tid}>
+                        <Link
+                          href={{ pathname: '/treatments/[slug]', params: { slug } }}
+                          onClick={onClose}
+                          className="flex min-h-11 items-center text-[0.9375rem] text-charcoal hover:text-teal"
+                        >
+                          {treatmentShortTitles[tid][locale]}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
+          <Link href="/treatments" onClick={onClose} className="group mt-2 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-teal">
+            {t('allTreatments')}
+            <Arrow className="w-5" />
+          </Link>
+
+          <ul className="mt-6 border-t border-line">
+            {LINKS.map((item) => {
+              const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+              return (
+                <li key={item.href} className="border-b border-line">
+                  <Link
+                    href={item.href}
+                    onClick={onClose}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn('flex min-h-14 items-center font-serif text-[1.625rem]', active ? 'text-teal' : 'text-navy')}
+                  >
+                    {t(item.key)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/book-appointment" onClick={onClose} className={cn(buttonClass('primary'), 'w-full sm:w-auto')}>
+            {tc('consult')}
+          </Link>
+          <PhoneButton className="w-full sm:w-auto" label={t('callAria', { phone: brand.phone })} />
+        </div>
+        <div className="mt-8 flex items-center justify-between">
+          <p className="text-label text-charcoal">{t('language')}</p>
+          <LanguageSwitcher />
         </div>
       </div>
     </div>

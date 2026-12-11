@@ -8,7 +8,7 @@ export async function DoctorBio() {
   const t = await getTranslations('about');
   if (doctor.bio.text && isRenderable(doctor.bio.status)) {
     return (
-      <div className="space-y-5 text-grey">
+      <div className="space-y-5 text-charcoal">
         {doctor.bio.text[locale].map((p, i) => (
           <p key={i}>{p}</p>
         ))}
@@ -16,6 +16,6 @@ export async function DoctorBio() {
     );
   }
   return (
-    <p className="text-lead text-grey">{t('bioPending')}</p>
+    <p className="text-lead text-charcoal">{t('bioPending')}</p>
   );
 }

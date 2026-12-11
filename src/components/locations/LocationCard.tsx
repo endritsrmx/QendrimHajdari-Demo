@@ -6,6 +6,7 @@ import { Photo } from '@/components/ui/Photo';
 import { Arrow } from '@/components/ui/Arrow';
 import { buttonClass } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
+import { MapPin } from 'lucide-react';
 
 export async function LocationCard({
   location,
@@ -27,11 +28,11 @@ export async function LocationCard({
   const H = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
-    <article className="group flex h-full flex-col bg-white" data-reveal-item>
-      <div className="relative aspect-[4/3] overflow-hidden">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-media)] bg-white shadow-[inset_0_0_0_1px_var(--color-line)]" data-reveal-item>
+      <div className="relative aspect-[16/10] overflow-hidden">
         <div className="h-full w-full">
           {location.image ? (
-            <div className="relative h-full w-full bg-sand">
+            <div className="relative h-full w-full bg-tint">
               <Photo photo={location.image} locale={locale} priority={priority} sizes="(min-width: 1024px) 45vw, 92vw" />
             </div>
           ) : (
@@ -40,18 +41,19 @@ export async function LocationCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col p-7 sm:p-10">
-        <p className="text-label text-grey">
+        <p className="text-kicker flex items-center gap-2 text-teal">
+          <MapPin aria-hidden className="size-3.5" strokeWidth={2} />
           {location.city[locale]}, {location.country[locale]}
         </p>
-        <H className="text-h3 mt-2">{location.name}</H>
+        <H className="text-h2 mt-3">{location.name}</H>
 
         <dl className="mt-8 grid gap-5 border-t border-line pt-7 text-[0.9375rem]">
           <div className="grid grid-cols-[7.5rem_1fr] gap-4">
-            <dt className="text-grey">{t('address')}</dt>
-            <dd>{location.address ?? <span className="text-grey">{t('toBeConfirmed')}</span>}</dd>
+            <dt className="text-charcoal">{t('address')}</dt>
+            <dd>{location.address ?? <span className="text-charcoal">{t('toBeConfirmed')}</span>}</dd>
           </div>
           <div className="grid grid-cols-[7.5rem_1fr] gap-4">
-            <dt className="text-grey">{t('hours')}</dt>
+            <dt className="text-charcoal">{t('hours')}</dt>
             <dd>
               {location.hours ? (
                 <ul>
@@ -62,25 +64,25 @@ export async function LocationCard({
                   ))}
                 </ul>
               ) : (
-                <span className="text-grey">{t('toBeConfirmed')}</span>
+                <span className="text-charcoal">{t('toBeConfirmed')}</span>
               )}
             </dd>
           </div>
           {detailed && (
             <>
               <div className="grid grid-cols-[7.5rem_1fr] gap-4">
-                <dt className="text-grey">{t('phone')}</dt>
+                <dt className="text-charcoal">{t('phone')}</dt>
                 <dd>
                   {location.phone ? (
-                    <a href={`tel:${location.phone.replace(/\s/g, '')}`} className="link-underline-static tap-area tabular-nums">{location.phone}</a>
+                    <a href={`tel:${location.phone.replace(/\s/g, '')}`} className="font-num link-underline-static tap-area">{location.phone}</a>
                   ) : (
-                    <span className="text-grey">{t('toBeConfirmed')}</span>
+                    <span className="text-charcoal">{t('toBeConfirmed')}</span>
                   )}
                 </dd>
               </div>
               <div className="grid grid-cols-[7.5rem_1fr] gap-4">
-                <dt className="text-grey">{t('accessibility')}</dt>
-                <dd>{location.accessibility?.[locale] ?? <span className="text-grey">{t('toBeConfirmed')}</span>}</dd>
+                <dt className="text-charcoal">{t('accessibility')}</dt>
+                <dd>{location.accessibility?.[locale] ?? <span className="text-charcoal">{t('toBeConfirmed')}</span>}</dd>
               </div>
             </>
           )}
@@ -105,7 +107,7 @@ export async function LocationCard({
             <Arrow direction="up-right" className="w-4" />
           </a>
         </div>
-        {detailed && <p className="mt-5 text-[0.8125rem] text-grey">{tl('mapNote')}</p>}
+        {detailed && <p className="mt-5 text-[0.8125rem] text-charcoal">{tl('mapNote')}</p>}
       </div>
     </article>
   );

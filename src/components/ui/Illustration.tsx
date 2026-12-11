@@ -6,9 +6,9 @@ import { Annotation } from './Annotation';
  * Original schematic line illustrations (not anatomically exact – declared as illustrations).
  * Replace with approved medical illustrations when available.
  */
-const S = { stroke: 'var(--color-slate)', strokeWidth: 1.25, fill: 'none', vectorEffect: 'non-scaling-stroke' as const };
-const B = { stroke: 'var(--color-bronze)', strokeWidth: 1.75, fill: 'none', strokeLinecap: 'round' as const, vectorEffect: 'non-scaling-stroke' as const };
-const G = { stroke: 'var(--color-grey)', strokeWidth: 0.75, fill: 'none', strokeDasharray: '3 5', vectorEffect: 'non-scaling-stroke' as const, opacity: 0.6 };
+const S = { stroke: 'var(--color-navy)', strokeWidth: 1.25, fill: 'none', vectorEffect: 'non-scaling-stroke' as const };
+const B = { stroke: 'var(--color-teal)', strokeWidth: 1.75, fill: 'none', strokeLinecap: 'round' as const, vectorEffect: 'non-scaling-stroke' as const };
+const G = { stroke: 'var(--color-charcoal)', strokeWidth: 0.75, fill: 'none', strokeDasharray: '3 5', vectorEffect: 'non-scaling-stroke' as const, opacity: 0.6 };
 
 function Art({ id }: { id: IllustrationId }) {
   switch (id) {
@@ -22,8 +22,8 @@ function Art({ id }: { id: IllustrationId }) {
           <path d="M148 333q22-9 42-3M210 330q22-6 42 3" {...S} />
           <path d="M188 302l24 34" {...G} strokeDasharray="2 3" opacity={0.9} />
           <path d="M216 298l-32 38" {...B} />
-          <circle cx="216" cy="298" r="2.5" fill="var(--color-bronze)" />
-          <circle cx="184" cy="336" r="2.5" fill="var(--color-bronze)" />
+          <circle cx="216" cy="298" r="2.5" fill="var(--color-teal)" />
+          <circle cx="184" cy="336" r="2.5" fill="var(--color-teal)" />
         </>
       );
     case 'meniscus':
@@ -111,7 +111,7 @@ export function Illustration({
   className?: string;
   tone?: 'sand' | 'white' | 'ivory';
 }) {
-  const bg = { sand: 'bg-sand', white: 'bg-white', ivory: 'bg-hover' }[tone];
+  const bg = { sand: 'bg-tint', white: 'bg-white', ivory: 'bg-tint' }[tone];
   return (
     <figure className={cn('flex h-full w-full flex-col overflow-hidden', bg, className)}>
       {/* The drawing gets its own padded area; the caption sits on its own line below and never overlaps it */}

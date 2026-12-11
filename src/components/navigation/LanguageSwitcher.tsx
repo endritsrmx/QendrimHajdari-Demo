@@ -33,15 +33,15 @@ export function LanguageSwitcher({ tone = 'dark', className }: { tone?: 'dark' |
         const active = l === locale;
         return (
           <li key={l} className="flex items-center gap-1">
-            {i > 0 && <span aria-hidden className={tone === 'dark' ? 'text-line' : 'text-slate-soft'}>/</span>}
+            {i > 0 && <span aria-hidden className={tone === 'dark' ? 'text-line' : 'text-navy-line'}>/</span>}
             {active ? (
               <span
                 aria-current="true"
                 lang={l}
-                className={cn('inline-flex min-h-11 min-w-9 items-center justify-center', tone === 'dark' ? 'text-slate' : 'text-ivory')}
+                className={cn('inline-flex min-h-11 min-w-9 items-center justify-center', tone === 'dark' ? 'text-navy' : 'text-white')}
               >
                 <span className="sr-only">{LABELS[l].long}</span>
-                <span aria-hidden className="border-b border-bronze pb-0.5">{LABELS[l].short}</span>
+                <span aria-hidden className="border-b border-teal pb-0.5">{LABELS[l].short}</span>
               </span>
             ) : (
               <Link
@@ -53,7 +53,7 @@ export function LanguageSwitcher({ tone = 'dark', className }: { tone?: 'dark' |
                 aria-label={t('switchTo', { language: LABELS[l].long })}
                 className={cn(
                   'inline-flex min-h-11 min-w-9 items-center justify-center transition-colors',
-                  tone === 'dark' ? 'text-grey hover:text-slate' : 'text-sand hover:text-ivory',
+                  tone === 'dark' ? 'text-charcoal hover:text-navy' : 'text-tint hover:text-mist',
                 )}
               >
                 {LABELS[l].short}

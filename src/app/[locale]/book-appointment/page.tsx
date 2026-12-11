@@ -23,7 +23,7 @@ export default async function BookPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('book') }]} />
-      <section className="bg-ivory pb-[var(--section-y)]">
+      <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x">
           <Suspense fallback={<div className="min-h-96" aria-busy="true" />}>
             <BookingFlow />

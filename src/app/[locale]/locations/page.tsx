@@ -7,7 +7,6 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/layout/PageHero';
 import { LocationCard } from '@/components/locations/LocationCard';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
-import { BookingCta } from '@/components/home/BookingCta';
 import { locations } from '@/config/locations';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -35,7 +34,7 @@ export default async function LocationsPage({ params }: Props) {
         ]}
       />
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('locations') }]} />
-      <section aria-label={tn('locations')} className="bg-ivory pb-[var(--section-y)]">
+      <section aria-label={tn('locations')} className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x">
           {/* main content above the fold – rendered immediately (no reveal) so it can paint as LCP */}
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
@@ -46,7 +45,6 @@ export default async function LocationsPage({ params }: Props) {
           <MedicalNotice className="mt-20 max-w-3xl" />
         </div>
       </section>
-      <BookingCta />
     </>
   );
 }

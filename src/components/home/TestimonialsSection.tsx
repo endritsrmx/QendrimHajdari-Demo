@@ -16,12 +16,10 @@ export function getPublishableTestimonials() {
 
 export async function TestimonialsSection() {
   const items = getPublishableTestimonials();
-  const show = site.testimonialsPublished && items.length > 0;
-  if (!show && !site.contentPreview) return null;
+  // Only real, consented and approved testimonials – otherwise the section is simply absent.
+  if (!site.testimonialsPublished || items.length === 0) return null;
 
   const t = await getTranslations('home.testimonials');
-  const tt = await getTranslations('testimonials');
-  const tc = await getTranslations('common');
   const locale = (await getLocale()) as 'sq' | 'en';
 
   return (
@@ -32,18 +30,10 @@ export async function TestimonialsSection() {
           {t('title')}
         </h2>
         <div className="mt-10">
-          {show ? (
-            <TestimonialSlider
-              label={t('title')}
-              items={items.map((x) => ({ id: x.id, quote: x.quote[locale], attribution: x.attribution[locale] }))}
-            />
-          ) : (
-            <div className="border border-dashed border-bronze-deep/50 p-8 lg:p-12">
-              <p className="text-label text-bronze-deep">{tc('notPublished')}</p>
-              <p className="text-h3 mt-4 max-w-3xl text-grey">{tt('empty')}</p>
-              <p className="mt-4 max-w-2xl text-[0.9375rem] text-grey">{tt('lead')}</p>
-            </div>
-          )}
+          <TestimonialSlider
+            label={t('title')}
+            items={items.map((x) => ({ id: x.id, quote: x.quote[locale], attribution: x.attribution[locale] }))}
+          />
         </div>
       </div>
     </Section>

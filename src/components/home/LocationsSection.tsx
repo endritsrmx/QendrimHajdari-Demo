@@ -14,7 +14,7 @@ export async function LocationsSection() {
               {t('title')}
             </h2>
           </div>
-          <p className="col-span-4 text-grey lg:col-span-4 lg:col-start-9" data-reveal="fade">
+          <p className="col-span-4 text-charcoal lg:col-span-4 lg:col-start-9" data-reveal="fade">
             {t('lead')}
           </p>
         </div>

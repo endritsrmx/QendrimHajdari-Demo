@@ -20,13 +20,13 @@ export function Annotation({
     <span
       className={cn(
         'inline-flex items-center gap-3 text-[0.8125rem] leading-none',
-        tone === 'dark' ? 'text-grey' : 'text-sand',
+        tone === 'dark' ? 'text-charcoal' : 'text-tint',
         side === 'right' && 'flex-row-reverse',
         className,
       )}
     >
       <span aria-hidden className="relative h-px w-8 bg-current opacity-60">
-        <span className={cn('absolute top-1/2 size-[5px] -translate-y-1/2 rounded-full bg-bronze', side === 'left' ? '-left-0.5' : '-right-0.5')} />
+        <span className={cn('absolute top-1/2 size-[5px] -translate-y-1/2 rounded-full bg-teal', side === 'left' ? '-left-0.5' : '-right-0.5')} />
       </span>
       <span>{children}</span>
     </span>

@@ -66,23 +66,23 @@ export function BookingFlow() {
                   <span
                     className={cn(
                       'text-[0.75rem] font-medium tabular-nums transition-colors duration-200',
-                      active ? 'text-slate' : done ? 'text-bronze-deep' : 'text-grey/70',
+                      active ? 'text-navy' : done ? 'text-teal' : 'text-charcoal/70',
                     )}
                   >
                     0{s.n}
                   </span>
                   <div>
-                    <p className={cn('font-medium transition-colors duration-200', active || done ? 'text-slate' : 'text-grey')} aria-current={active ? 'step' : undefined}>
+                    <p className={cn('font-medium transition-colors duration-200', active || done ? 'text-navy' : 'text-charcoal')} aria-current={active ? 'step' : undefined}>
                       {s.label}
                     </p>
-                    {s.value && done && <p className="mt-1 text-[0.875rem] text-grey">{s.value}</p>}
+                    {s.value && done && <p className="mt-1 text-[0.875rem] text-charcoal">{s.value}</p>}
                   </div>
                 </div>
                 {done && (
                   <button
                     type="button"
                     onClick={() => setStep(s.n)}
-                    className="pressable inline-flex min-h-11 items-center text-[0.8125rem] text-slate"
+                    className="pressable inline-flex min-h-11 items-center text-[0.8125rem] text-navy"
                   >
                     <span className="link-underline-static">{t('change')}</span>
                     <span className="sr-only"> – {s.label}</span>
@@ -92,12 +92,12 @@ export function BookingFlow() {
             </li>
           );
         })}
-        <li className="pt-6 text-[0.8125rem] text-grey">{t('timezoneNote')}</li>
+        <li className="pt-6 text-[0.8125rem] text-charcoal">{t('timezoneNote')}</li>
       </ol>
 
       <div className="lg:col-span-8">
         <div key={step} className="animate-[step-in_250ms_var(--ease-out)_both]">
-          <p className="text-label text-grey">{t('step', { current: step, total: 3 })}</p>
+          <p className="text-label text-charcoal">{t('step', { current: step, total: 3 })}</p>
 
           {step === 1 && (
             <fieldset className="mt-4">
@@ -167,9 +167,9 @@ export function BookingFlow() {
               </h2>
 
               {!calLink ? (
-                <div className="mt-10 border border-dashed border-bronze-deep/50 bg-white p-8 lg:p-10" data-testid="booking-not-configured">
+                <div className="mt-10 border border-dashed border-teal/50 bg-white p-8 lg:p-10" data-testid="booking-not-configured">
                   <h3 className="text-h3">{t('notConfiguredTitle')}</h3>
-                  <p className="mt-4 max-w-xl text-grey">{t('notConfiguredText', { location: loc.name })}</p>
+                  <p className="mt-4 max-w-xl text-charcoal">{t('notConfiguredText', { location: loc.name })}</p>
                   <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                     <Link href="/contact" className={buttonClass('primary')}>
                       {t('alternative')}
@@ -185,7 +185,7 @@ export function BookingFlow() {
               ) : !consent ? (
                 <div className="mt-10 bg-white p-8 lg:p-10" data-testid="booking-consent">
                   <h3 className="text-h3">{t('privacyTitle')}</h3>
-                  <p className="mt-4 max-w-2xl text-grey">{t('privacyText')}</p>
+                  <p className="mt-4 max-w-2xl text-charcoal">{t('privacyText')}</p>
                   <div className="mt-8 flex flex-wrap items-center gap-6">
                     <button type="button" onClick={() => setConsent(true)} className={buttonClass('primary')}>
                       {t('privacyAccept')}
@@ -197,19 +197,19 @@ export function BookingFlow() {
                   </div>
                 </div>
               ) : calState === 'booked' ? (
-                <div role="status" className="mt-10 border-l-2 border-slate bg-white p-8 lg:p-10">
+                <div role="status" className="mt-10 border-l-2 border-navy bg-white p-8 lg:p-10">
                   <h3 className="text-h3">{t('successTitle')}</h3>
-                  <p className="mt-4 text-grey">{t('successText')}</p>
+                  <p className="mt-4 text-charcoal">{t('successText')}</p>
                 </div>
               ) : (
                 <div className="relative mt-10 min-h-[640px] bg-white">
                   {calState === 'loading' && (
                     <div role="status" className="absolute inset-0 z-10 grid place-items-center bg-white">
                       <div className="w-full max-w-md space-y-4 p-8" aria-hidden>
-                        <div className="h-5 w-1/2 animate-pulse bg-hover" />
+                        <div className="h-5 w-1/2 animate-pulse bg-tint" />
                         <div className="grid grid-cols-7 gap-2">
                           {Array.from({ length: 28 }).map((_, i) => (
-                            <div key={i} className="aspect-square animate-pulse bg-hover" style={{ animationDelay: `${(i % 7) * 40}ms` }} />
+                            <div key={i} className="aspect-square animate-pulse bg-tint" style={{ animationDelay: `${(i % 7) * 40}ms` }} />
                           ))}
                         </div>
                       </div>
@@ -272,24 +272,24 @@ function RadioCard({
   return (
     <label
       className={cn(
-        'pressable group relative flex min-h-28 cursor-pointer flex-col justify-between gap-6 border bg-white p-6 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-slate',
-        checked ? 'border-slate shadow-[inset_0_0_0_1px_var(--color-slate)]' : 'border-line hover:border-grey',
+        'pressable group relative flex min-h-28 cursor-pointer flex-col justify-between gap-6 border bg-white p-6 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-navy',
+        checked ? 'border-navy shadow-[inset_0_0_0_1px_var(--color-navy)]' : 'border-line hover:border-charcoal',
       )}
     >
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
       <span className="flex items-start justify-between gap-4">
         <span>
           <span className="block text-[1.0625rem] font-medium">{title}</span>
-          <span className="mt-1 block text-[0.875rem] text-grey">{subtitle}</span>
+          <span className="mt-1 block text-[0.875rem] text-charcoal">{subtitle}</span>
         </span>
         <span
           aria-hidden
           className={cn(
             'mt-1 flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-150',
-            checked ? 'border-slate' : 'border-line',
+            checked ? 'border-navy' : 'border-line',
           )}
         >
-          <span className={cn('size-2.5 rounded-full bg-slate transition-[transform,opacity] duration-150 ease-[var(--ease-out)]', checked ? 'scale-100 opacity-100' : 'scale-50 opacity-0')} />
+          <span className={cn('size-2.5 rounded-full bg-navy transition-[transform,opacity] duration-150 ease-[var(--ease-out)]', checked ? 'scale-100 opacity-100' : 'scale-50 opacity-0')} />
         </span>
       </span>
       {checked && <span className="sr-only">{selectedLabel}</span>}

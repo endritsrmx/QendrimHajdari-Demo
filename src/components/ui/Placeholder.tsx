@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn';
-import { Monogram } from '@/components/brand/Logo';
+import { KneeMark } from '@/components/brand/Logo';
 
 /**
  * Clearly declared image placeholder – used until real, approved photography is supplied.
@@ -19,9 +19,9 @@ export function Placeholder({
   ratio?: string;
 }) {
   const bg = {
-    sand: 'bg-sand text-grey',
-    ivory: 'bg-hover text-grey',
-    slate: 'bg-slate-soft text-sand',
+    sand: 'bg-tint text-charcoal',
+    ivory: 'bg-tint text-charcoal',
+    slate: 'bg-navy-line text-tint',
   }[tone];
   return (
     <div
@@ -40,9 +40,9 @@ export function Placeholder({
           backgroundSize: '56px 56px',
         }}
       />
-      <Monogram className="absolute top-1/2 left-1/2 size-[22%] max-h-40 max-w-40 min-w-14 -translate-x-1/2 -translate-y-1/2 opacity-25" tone={tone === 'slate' ? 'light' : 'dark'} />
-      <span className="m-4 inline-flex flex-col gap-0.5 bg-white/70 px-3 py-2 font-mono text-[0.6875rem] tracking-wide text-slate backdrop-blur-sm sm:m-5">
-        <span className="font-sans text-[0.625rem] text-grey">{label}</span>
+      <KneeMark className="absolute top-1/2 left-1/2 size-[22%] max-h-40 max-w-40 min-w-14 -translate-x-1/2 -translate-y-1/2 opacity-25" tone={tone === 'slate' ? 'light' : 'teal'} />
+      <span className="m-4 inline-flex flex-col gap-0.5 bg-white/70 px-3 py-2 font-mono text-[0.6875rem] tracking-wide text-navy backdrop-blur-sm sm:m-5">
+        <span className="font-sans text-[0.625rem] text-charcoal">{label}</span>
         {token}
       </span>
     </div>

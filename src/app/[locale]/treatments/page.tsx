@@ -1,78 +1,154 @@
-import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import type { Locale } from '@/i18n/routing';
-import { Link } from '@/i18n/navigation';
-import { buildMetadata, absoluteUrl } from '@/lib/seo';
-import { breadcrumbSchema } from '@/lib/schema';
-import { JsonLd } from '@/components/seo/JsonLd';
-import { PageHero } from '@/components/layout/PageHero';
-import { Illustration } from '@/components/ui/Illustration';
-import { StatusBadge } from '@/components/ui/StatusBadge';
-import { MedicalNotice } from '@/components/ui/MedicalNotice';
-import { BookingCta } from '@/components/home/BookingCta';
-import { treatments } from '@/content/treatments';
-import { filterRenderable } from '@/lib/content';
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { buildMetadata, absoluteUrl } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PageHero } from "@/components/layout/PageHero";
+import { Illustration } from "@/components/ui/Illustration";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { MedicalNotice } from "@/components/ui/MedicalNotice";
+import { treatments } from "@/content/treatments";
+import { filterRenderable } from "@/lib/content";
+import { specialtyGroups } from "@/content/specialties";
+import { Arrow } from "@/components/ui/Arrow";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'meta' });
-  return buildMetadata({ locale, title: t('treatments.title'), description: t('treatments.description'), pathname: '/treatments', siteName: t('siteName') });
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildMetadata({
+    locale,
+    title: t("treatments.title"),
+    description: t("treatments.description"),
+    pathname: "/treatments",
+    siteName: t("siteName"),
+  });
 }
 
 export default async function TreatmentsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('treatments');
-  const tn = await getTranslations('nav');
-  const tc = await getTranslations('common');
+  const t = await getTranslations("treatments");
+  const tn = await getTranslations("nav");
+  const tc = await getTranslations("common");
   const items = filterRenderable(treatments);
 
   return (
     <>
       <JsonLd
         data={breadcrumbSchema([
-          { name: tn('home'), url: absoluteUrl(locale, '/') },
-          { name: tn('treatments'), url: absoluteUrl(locale, '/treatments') },
+          { name: tn("home"), url: absoluteUrl(locale, "/") },
+          { name: tn("treatments"), url: absoluteUrl(locale, "/treatments") },
         ])}
       />
       <PageHero
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        lead={t('lead')}
-        crumbs={[{ label: tn('treatments') }]}
-        aside={<p className="border-l border-bronze pl-5 text-[0.875rem] text-grey">{t('spectrumNote')}</p>}
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        lead={t("lead")}
+        crumbs={[{ label: tn("treatments") }]}
+        aside={
+          <p className="border-l border-teal pl-5 text-[0.875rem] text-charcoal">
+            {t("spectrumNote")}
+          </p>
+        }
       />
-      <section aria-label={tn('treatments')} className="bg-ivory pb-[var(--section-y)]">
+      <section aria-label={tn("treatments")} className="section-y bg-mist">
         <div className="container-x">
-          {items.length === 0 && <p className="text-grey">{tc('contentInReview')}</p>}
-          <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
-            {items.map((tr) => (
-              <li key={tr.id} data-reveal-item>
-                <article className="group relative flex h-full flex-col">
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <div className="h-full w-full">
-                      <Illustration id={tr.illustration} label={tr.title[locale]} caption={tc('illustration')} />
-                    </div>
+          {items.length === 0 && (
+            <p className="text-charcoal">{tc("contentInReview")}</p>
+          )}
+          <div className="flex flex-col gap-4 lg:gap-6">
+            {specialtyGroups.map((g, gi) => {
+              const groupItems = items.filter((tr) =>
+                (g.treatments as string[]).includes(tr.id),
+              );
+              if (groupItems.length === 0) return null;
+              return (
+                <section
+                  key={g.id}
+                  aria-labelledby={`group-${g.id}`}
+                  className="grid-12 gap-y-8 rounded-[var(--radius-media)] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-10 lg:p-12"
+                >
+                  <div className="col-span-4 lg:col-span-4">
+                    <span className="font-num text-[0.875rem] text-teal">
+                      {String(gi + 1).padStart(2, "0")}
+                    </span>
+                    <h2 id={`group-${g.id}`} className="text-h2 mt-3">
+                      {g.title[locale]}
+                    </h2>
+                    <p className="mt-4 max-w-sm text-[0.9375rem] text-charcoal">
+                      {g.text[locale]}
+                    </p>
                   </div>
-                  <h2 className="text-h3 mt-7">{tr.title[locale]}</h2>
-                  <p className="mt-4 text-[0.9375rem] text-grey">{tr.cardText[locale]}</p>
-                  <StatusBadge status={tr.status} className="mt-4" />
-                  <Link
-                    href={{ pathname: '/treatments/[slug]', params: { slug: tr.slug[locale] } }}
-                    className="mt-auto inline-flex min-h-11 items-center gap-3 pt-6 text-[0.8125rem] font-medium after:absolute after:inset-0 after:content-['']"
+                  <ul
+                    className="col-span-4 grid gap-4 sm:grid-cols-2 lg:col-span-8"
+                    data-reveal="stagger"
                   >
-                    <span className="link-underline">{tc('exploreTreatment')}</span>
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
-          <MedicalNotice className="mt-24 max-w-3xl" />
+                    {groupItems.map((tr) => {
+                      const wide = groupItems.length === 1;
+                      return (
+                        <li
+                          key={tr.id}
+                          data-reveal-item
+                          className={wide ? "sm:col-span-2" : undefined}
+                        >
+                          <article
+                            className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-tint ${wide ? "sm:flex-row" : ""}`}
+                          >
+                            <div
+                              className={
+                                wide
+                                  ? "aspect-[4/3] sm:aspect-auto sm:w-[42%] sm:shrink-0"
+                                  : "aspect-[4/3]"
+                              }
+                            >
+                              <Illustration
+                                id={tr.illustration}
+                                label={tr.title[locale]}
+                                caption={tc("illustration")}
+                              />
+                            </div>
+                            <div
+                              className={`flex flex-1 flex-col bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)] ${wide ? "rounded-b-[var(--radius-card)] sm:rounded-b-none sm:rounded-r-[var(--radius-card)] sm:p-8" : "rounded-b-[var(--radius-card)]"}`}
+                            >
+                              <h3 className="text-h3 transition-colors group-hover:text-teal">
+                                {tr.title[locale]}
+                              </h3>
+                              <p className="mt-3 text-[0.9375rem] text-charcoal">
+                                {tr.cardText[locale]}
+                              </p>
+                              <StatusBadge
+                                status={tr.status}
+                                className="mt-3"
+                              />
+                              <Link
+                                href={{
+                                  pathname: "/treatments/[slug]",
+                                  params: { slug: tr.slug[locale] },
+                                }}
+                                className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-[0.875rem] font-medium text-teal after:absolute after:inset-0 after:content-['']"
+                              >
+                                <span className="link-underline">
+                                  {tc("exploreTreatment")}
+                                </span>
+                                <Arrow className="w-5" />
+                              </Link>
+                            </div>
+                          </article>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+          <MedicalNotice className="mt-16 max-w-3xl" />
         </div>
       </section>
-      <BookingCta />
     </>
   );
 }

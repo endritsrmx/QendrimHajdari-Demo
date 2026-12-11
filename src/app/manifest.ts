@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Dr. Hajdari',
     start_url: '/sq',
     display: 'browser',
-    background_color: '#F7F4EE',
-    theme_color: '#263633',
+    background_color: '#F7FAFB',
+    theme_color: '#0C4D6A',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
   };
 }

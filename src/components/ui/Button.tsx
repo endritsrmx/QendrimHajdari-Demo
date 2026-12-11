@@ -1,25 +1,27 @@
 import type { ComponentProps, ReactNode } from 'react';
+import { Phone } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { brand } from '@/config/brand';
 import { cn } from '@/lib/cn';
 import { Arrow } from './Arrow';
 
-type Variant = 'primary' | 'secondary' | 'light' | 'text';
+type Variant = 'primary' | 'secondary' | 'light' | 'outline-light' | 'text';
 
 const base =
-  'pressable group inline-flex min-h-12 items-center justify-center gap-3 text-[0.9375rem] font-medium disabled:cursor-not-allowed disabled:opacity-50';
+  'pressable group inline-flex min-h-12 items-center justify-center gap-3 rounded-full text-[0.9375rem] font-medium whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-slate px-7 py-3.5 text-white shadow-[inset_0_0_0_1px_var(--color-slate)] hover:bg-slate-soft hover:shadow-[inset_0_0_0_1px_var(--color-bronze)]',
-  secondary:
-    'px-7 py-3.5 text-slate shadow-[inset_0_0_0_1px_var(--color-slate)] hover:bg-slate hover:text-white',
-  light:
-    'bg-ivory px-7 py-3.5 text-slate hover:bg-sand hover:shadow-[inset_0_0_0_1px_var(--color-bronze)]',
-  text: 'min-h-11 gap-2 px-0 text-slate',
+  primary: 'bg-teal px-6 py-3 text-white hover:bg-teal-hover',
+  secondary: 'px-6 py-3 text-teal shadow-[inset_0_0_0_1px_var(--color-teal)] hover:bg-tint',
+  light: 'bg-white px-6 py-3 text-navy hover:bg-tint',
+  'outline-light': 'px-6 py-3 text-white shadow-[inset_0_0_0_1px_var(--color-ice)] hover:bg-white/10',
+  text: 'min-h-11 gap-2 rounded-none px-0 text-teal',
 };
 
-export const buttonClass = (variant: Variant = 'primary', className?: string) =>
-  cn(base, variants[variant], className);
+export const buttonClass = (variant: Variant = 'primary', className?: string) => cn(base, variants[variant], className);
+
+/** E.164 tel: href from a display number, e.g. "+383 45 592 399" → "tel:+38345592399" */
+export const telHref = (phone: string = brand.phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
 type LinkProps = ComponentProps<typeof Link>;
 
@@ -35,6 +37,27 @@ export function ButtonLink({
       <span className={variant === 'text' ? 'link-underline pb-0.5' : undefined}>{children}</span>
       {(arrow ?? variant === 'primary') && <Arrow />}
     </Link>
+  );
+}
+
+/** Phone pill with icon – always a real tel: link. */
+export function PhoneButton({
+  variant = 'secondary',
+  className,
+  label,
+  phone = brand.phone,
+}: {
+  variant?: Variant;
+  className?: string;
+  /** accessible label, e.g. "Call Dr. Qëndrim Hajdari on …" */
+  label?: string;
+  phone?: string;
+}) {
+  return (
+    <a href={telHref(phone)} aria-label={label} className={buttonClass(variant, className)}>
+      <Phone aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
+      <span className="font-num text-[0.9375rem]">{phone}</span>
+    </a>
   );
 }
 

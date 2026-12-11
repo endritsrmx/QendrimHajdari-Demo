@@ -53,13 +53,13 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "treatments": "Treatments",
+    "treatments": "Specialties",
     "locations": "Locations",
     "results": "Results",
     "testimonials": "Patient Experiences",
     "faq": "FAQ",
     "contact": "Contact",
-    "book": "Book appointment",
+    "book": "Consult the doctor",
     "privacy": "Privacy",
     "legal": "Legal Information",
     "menu": "Menu",
@@ -72,10 +72,14 @@
     "switchTo": "Switch language to {language}",
     "skip": "Skip to content",
     "breadcrumb": "Breadcrumb",
-    "homeLink": "Qëndrim Hajdari – home"
+    "homeLink": "Qëndrim Hajdari – home",
+    "allTreatments": "All specialties",
+    "specialtiesMenu": "Specialties by joint",
+    "call": "Call",
+    "callAria": "Call Dr. Qëndrim Hajdari on {phone}"
   },
   "common": {
-    "bookConsultation": "Book a consultation",
+    "bookConsultation": "Schedule a consultation",
     "bookAppointment": "Book an appointment",
     "exploreTreatments": "Explore treatments",
     "exploreTreatment": "Read more",
@@ -109,35 +113,82 @@
     "backToTop": "Back to top",
     "notPublished": "Not published",
     "kosovo": "Kosovo",
-    "addressPending": "Address to be confirmed"
+    "addressPending": "Address to be confirmed",
+    "consult": "Schedule a consultation",
+    "call": "Call",
+    "cities": "Prishtina & Gjilan",
+    "quickActions": "Quick actions",
+    "specialty": "Orthopaedic & Trauma Surgeon"
   },
   "home": {
     "hero": {
-      "eyebrow": "Orthopaedic and trauma surgery",
-      "line1": "Precision in care.",
-      "line2": "Confidence in movement",
-      "sub": "Orthopaedic and trauma surgery, with a focus on knee injuries, joint care and sports medicine.",
-      "primary": "Book a consultation",
-      "secondary": "Explore treatments",
+      "kicker": "Orthopaedic & Trauma Surgeon",
+      "line1": "Precise orthopaedics.",
+      "line2": "Confidence in every movement.",
+      "sub": "Orthopaedic and trauma care focused on the knee, the joints and sports injuries – with clear explanations and decisions made together.",
       "locations": "Consultations in Prishtina and Gjilan",
+      "portraitAlt": "Dr. Qëndrim Hajdari",
       "scroll": "Scroll"
     },
-    "trust": {
-      "eyebrow": "A personal approach to orthopaedic care",
-      "title": "Focused on your mobility and wellbeing",
-      "text": "Every orthopaedic question deserves time and a clear explanation. The aim is to understand your symptoms precisely, explain the possible options transparently and reach decisions together that fit your everyday life, your activity and your goals."
+    "doctor": {
+      "kicker": "The doctor",
+      "title": "Dr. Qëndrim Hajdari",
+      "lead": "Dedicated to orthopaedic care and patient-centred decisions.",
+      "text": "Every orthopaedic question deserves time and a clear explanation. The aim is to understand your symptoms precisely, explain the possible options transparently and reach decisions together that fit your everyday life, your activity and your goals.",
+      "more": "More about the doctor",
+      "factLocations": "Locations",
+      "factLocationsText": "Royal Medical in Prishtina and Ortopedia Dora in Gjilan",
+      "factAreas": "Specialty areas",
+      "factAreasText": "From knee injuries to trauma surgery and sports medicine",
+      "pillarsLabel": "Core areas"
     },
-    "about": {
-      "eyebrow": "About the doctor",
-      "title": "Meet Dr. Qëndrim Hajdari",
-      "subtitle": "Dedicated to orthopaedic care and patient-centred decisions."
-    },
-    "treatments": {
-      "eyebrow": "Treatment expertise",
-      "title": "Specialised care for every step forward",
+    "specialties": {
+      "kicker": "Specialties",
+      "title": "Specialised care, joint by joint.",
       "lead": "Topic areas within orthopaedics, trauma surgery and sports medicine. The specific treatment spectrum is confirmed individually.",
-      "all": "All treatments",
-      "carouselLabel": "Treatment areas"
+      "all": "All specialties",
+      "tabsLabel": "Specialties by joint",
+      "read": "Read more",
+      "topicsCount": "{count, plural, one {# topic} other {# topics}}"
+    },
+    "journey": {
+      "kicker": "Patient journey",
+      "title": "From diagnosis to an active return",
+      "note": "An example of how a first consultation is typically organised – not a commitment to a specific treatment.",
+      "steps": {
+        "1": {
+          "title": "Diagnosis",
+          "text": "A careful history, clinical examination and – where needed – imaging such as MRI or X-ray."
+        },
+        "2": {
+          "title": "Individual treatment plan",
+          "text": "Options, benefits and risks are explained clearly – the decision is made together."
+        },
+        "3": {
+          "title": "Conservative or surgical care",
+          "text": "Physiotherapy and conservative treatment, or surgery where indicated – using arthroscopic techniques where appropriate."
+        },
+        "4": {
+          "title": "Guided rehabilitation",
+          "text": "Recovery is planned step by step and adjusted to progress – without guaranteed timelines."
+        }
+      }
+    },
+    "insights": {
+      "kicker": "In practice",
+      "title": "Precision in the operating theatre and in training.",
+      "lead": "Glimpses of everyday work: the surgical team, the operating theatre and hands-on training in knee arthroplasty."
+    },
+    "testimonials": {
+      "eyebrow": "Patient experiences",
+      "title": "In their own words"
+    },
+    "contact": {
+      "kicker": "Locations & contact",
+      "title": "Two locations, one standard of care.",
+      "lead": "Consultations in Prishtina and Gjilan. Call directly or send an enquiry – we will get back to you as soon as possible.",
+      "callTitle": "Call directly",
+      "formTitle": "Send an enquiry"
     },
     "philosophy": {
       "eyebrow": "How decisions are made",
@@ -147,42 +198,6 @@
       "eyebrow": "Locations",
       "title": "Care across two locations",
       "lead": "Consultations in Prishtina and Gjilan. Choose the location that suits you best."
-    },
-    "journey": {
-      "eyebrow": "Patient journey",
-      "title": "Your path to personalised orthopaedic care",
-      "note": "An example of how a first consultation is typically organised – not a commitment to a specific treatment.",
-      "steps": {
-        "1": {
-          "title": "Choose your location",
-          "text": "Prishtina or Gjilan – select the practice that is most convenient for you."
-        },
-        "2": {
-          "title": "Schedule a consultation",
-          "text": "Book online once available, or get in touch via the contact form."
-        },
-        "3": {
-          "title": "Medical assessment",
-          "text": "History, clinical examination and, where indicated, imaging."
-        },
-        "4": {
-          "title": "Discuss your treatment plan",
-          "text": "Options, benefits and risks explained clearly – the decision is made together."
-        }
-      }
-    },
-    "testimonials": {
-      "eyebrow": "Patient experiences",
-      "title": "In their own words"
-    },
-    "education": {
-      "eyebrow": "Patient education",
-      "title": "Understanding your orthopaedic health"
-    },
-    "cta": {
-      "title": "Your next step starts with a conversation",
-      "sub": "Schedule an orthopaedic consultation at your preferred location.",
-      "button": "Book an appointment"
     }
   },
   "about": {
@@ -346,11 +361,5 @@
     "rights": "All rights reserved.",
     "instagram": "Instagram",
     "writeUs": "Send a message"
-  },
-  "intro": {
-    "acl": "Cruciate ligament",
-    "aclShort": "ACL",
-    "meniscus": "Meniscus",
-    "cartilage": "Cartilage"
   }
 }
