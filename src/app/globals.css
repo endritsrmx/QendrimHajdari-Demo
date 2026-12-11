@@ -543,14 +543,14 @@ html.intro-pending #quick-bar {
 .qh-intro__mark .qh-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: qh-draw 0.7s var(--ease-in-out) forwards;
+  animation: qh-draw 1.6s var(--ease-in-out) forwards;
 }
 .qh-intro__mark .qh-draw-2 {
-  animation-delay: 0.12s;
+  animation-delay: 0.4s;
 }
 .qh-intro__mark .qh-draw-3 {
-  animation-delay: 0.3s;
-  animation-duration: 0.45s;
+  animation-delay: 1.2s;
+  animation-duration: 1s;
 }
 .qh-intro__bar {
   width: 160px;

@@ -6,9 +6,10 @@ import { setScrollLocked } from '@/components/animations/MotionProvider';
 
 export const INTRO_SESSION_KEY = 'qh-intro-seen';
 
-/** Counter 0 → 100 (ms); the panel then lifts away. Total ≈ 1.1 s. */
-const COUNT_MS = 650;
-const LIFT_MS = 450;
+/** Counter 0 → 100 (ms), a short hold, then the panel lifts away. Total ≈ 4.5 s. */
+const COUNT_MS = 3400;
+const HOLD_MS = 250;
+const LIFT_MS = 850;
 
 /**
  * Home intro: deep navy stage, the knee mark draws itself while a counter runs 0–100,
@@ -35,9 +36,10 @@ export function IntroLoader() {
     setScrollLocked(true);
 
     let raf = 0;
+    let hold = 0;
     let finished = false;
     const start = performance.now();
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     const finish = () => {
       if (finished) return;
@@ -64,14 +66,15 @@ export function IntroLoader() {
       if (countRef.current) countRef.current.textContent = String(Math.round(v * 100));
       if (barRef.current) barRef.current.style.transform = `scaleX(${v})`;
       if (p < 1) raf = requestAnimationFrame(tick);
-      else finish();
+      else hold = window.setTimeout(finish, HOLD_MS);
     };
     raf = requestAnimationFrame(tick);
-    const failsafe = window.setTimeout(finish, 2500);
+    const failsafe = window.setTimeout(finish, COUNT_MS + HOLD_MS + 2500);
 
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(failsafe);
+      window.clearTimeout(hold);
       if (!finished) {
         html.classList.remove('intro-pending');
         setScrollLocked(false);
