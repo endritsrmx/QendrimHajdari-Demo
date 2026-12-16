@@ -96,10 +96,15 @@ export function Header() {
 
   return (
     <header id="site-header" className="fixed inset-x-0 top-0 z-50 transition-opacity duration-300">
-      <div className={cn('header-material relative z-50', (scrolled || dropdown) && !open && 'is-raised')}>
-        <div className="container-x flex h-[4.5rem] items-center justify-between gap-4 lg:h-[5.25rem] lg:gap-8">
+      <div className="relative z-50 px-3 pt-3 transition-[padding] duration-300 lg:px-6 lg:pt-5" style={scrolled ? { paddingTop: '0.75rem' } : undefined}>
+        <div
+          className={cn(
+            'mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 rounded-full bg-white/95 pr-2 pl-4 backdrop-blur-md transition-shadow duration-300 lg:h-[4.25rem] lg:gap-8 lg:pl-6',
+            scrolled || dropdown || open ? 'shadow-[0_0_0_1px_var(--color-line),0_18px_40px_-24px_rgb(12_77_106/0.45)]' : 'shadow-[0_10px_30px_-18px_rgb(9_61_85/0.5)]',
+          )}
+        >
           <Link href="/" aria-label={t('homeLink')} className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
-            <Logo compact={scrolled} />
+            <Logo compact />
           </Link>
 
           <nav aria-label={t('mainNav')} className={cn('hidden lg:block', open && 'invisible')}>
@@ -111,8 +116,8 @@ export function Header() {
                   aria-controls="specialties-menu"
                   onClick={() => setDropdown((v) => !v)}
                   className={cn(
-                    'inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors',
-                    treatmentsActive || dropdown ? 'text-teal' : 'text-navy hover:text-teal',
+                    'inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-[0.875rem] font-medium transition-colors',
+                    treatmentsActive || dropdown ? 'bg-tint text-teal' : 'text-navy hover:bg-tint',
                   )}
                 >
                   {t('treatments')}
@@ -121,13 +126,13 @@ export function Header() {
                 <div
                   id="specialties-menu"
                   data-open={dropdown}
-                  className="nav-dropdown absolute top-full left-1/2 w-[min(60rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 pt-1"
+                  className="nav-dropdown absolute top-full left-1/2 w-[min(60rem,calc(100vw-3rem))] -translate-x-1/2 pt-3"
                 >
-                  <div className="overflow-hidden rounded-[1.25rem] bg-white shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-30px_rgb(12_77_106/0.35)]">
+                  <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-30px_rgb(12_77_106/0.35)]">
                     <div className="grid grid-cols-4 gap-px bg-line">
                       {specialtyGroups.map((g) => (
                         <div key={g.id} className="bg-white p-6">
-                          <p className="font-serif text-[1.25rem] text-navy">{g.title[locale]}</p>
+                          <p className="text-[1.0625rem] font-medium tracking-[-0.02em] text-navy">{g.title[locale]}</p>
                           <ul className="mt-4 space-y-1">
                             {g.treatments.map((id) => (
                               <li key={id}>
@@ -162,8 +167,8 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors',
-                        active ? 'text-teal' : 'text-navy hover:text-teal',
+                        'inline-flex min-h-10 items-center rounded-full px-3.5 text-[0.875rem] font-medium transition-colors',
+                        active ? 'bg-tint text-teal' : 'text-navy hover:bg-tint',
                       )}
                     >
                       {t(item.key)}
@@ -180,7 +185,7 @@ export function Header() {
               href={telHref()}
               aria-label={t('callAria', { phone: brand.phone })}
               className={cn(
-                'pressable inline-flex size-11 items-center justify-center rounded-full text-teal shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint',
+                'pressable inline-flex size-11 items-center justify-center rounded-full bg-tint text-teal hover:bg-ice/60',
                 'wide:w-auto wide:gap-2.5 wide:px-4',
                 open && 'invisible',
               )}
@@ -190,7 +195,7 @@ export function Header() {
             </a>
             <Link
               href="/book-appointment"
-              className={cn(buttonClass('primary'), 'hidden min-h-11 px-5 text-[0.875rem] xl:inline-flex', open && 'invisible')}
+              className={cn(buttonClass('primary'), 'hidden min-h-11 bg-navy px-5 text-[0.875rem] hover:bg-navy-deep xl:inline-flex', open && 'invisible')}
             >
               {t('book')}
             </Link>

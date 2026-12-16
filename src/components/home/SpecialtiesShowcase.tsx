@@ -4,14 +4,13 @@ import { Link } from '@/i18n/navigation';
 import { ButtonLink } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Arrow } from '@/components/ui/Arrow';
-import { Illustration } from '@/components/ui/Illustration';
+import { GroupIcon } from '@/components/ui/GroupIcon';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { specialtyGroups } from '@/content/specialties';
 import { treatments } from '@/content/treatments';
 import { isRenderable } from '@/lib/content';
-import { SpecialtyTabs } from './SpecialtyTabs';
 
-/** Interactive specialties by joint – the heart of the home page. */
+/** Specialties by joint: a split header, then four bracketed departments that link to every detail page. */
 export async function SpecialtiesShowcase() {
   const t = await getTranslations('home.specialties');
   const tc = await getTranslations('common');
@@ -21,67 +20,68 @@ export async function SpecialtiesShowcase() {
     .map((g) => ({ ...g, items: g.treatments.map((id) => treatments.find((tr) => tr.id === id)!).filter((tr) => tr && isRenderable(tr.status)) }))
     .filter((g) => g.items.length > 0);
 
-  const tabs = groups.map((g) => ({
-    id: g.id,
-    label: g.title[locale],
-    count: t('topicsCount', { count: g.items.length }),
-  }));
-
-  const panels = groups.map((g) => (
-    <div key={g.id} className="grid overflow-hidden rounded-[var(--radius-media)] bg-white shadow-[inset_0_0_0_1px_var(--color-line)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="relative aspect-[4/3] border-b border-line md:aspect-auto md:min-h-[30rem] md:border-r md:border-b-0">
-        <Illustration id={g.illustration} label={g.title[locale]} caption={tc('illustration')} tone="white" className="absolute inset-0" />
-      </div>
-      <div className="flex flex-col p-7 sm:p-9 lg:p-11">
-        <h3 className="text-h2">{g.title[locale]}</h3>
-        <p className="mt-4 max-w-md text-charcoal">{g.text[locale]}</p>
-        <ul className="mt-8 border-t border-line">
-          {g.items.map((tr) => (
-            <li key={tr.id} className="border-b border-line">
-              <Link
-                href={{ pathname: '/treatments/[slug]', params: { slug: tr.slug[locale] } }}
-                className="group flex items-start justify-between gap-6 py-5"
-              >
-                <span>
-                  <span className="block font-serif text-[1.3125rem] leading-snug text-navy transition-colors group-hover:text-teal">
-                    {tr.title[locale]}
-                  </span>
-                  <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-charcoal">{tr.cardText[locale]}</span>
-                  <StatusBadge status={tr.status} className="mt-2" />
-                </span>
-                <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full text-teal shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors group-hover:bg-teal group-hover:text-white">
-                  <Arrow className="w-4" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-8">
-          <ButtonLink href="/book-appointment">{tc('consult')}</ButtonLink>
-        </div>
-      </div>
-    </div>
-  ));
-
   return (
-    <section aria-labelledby="specialties-title" className="section-y relative bg-tint">
+    <section aria-labelledby="specialties-title" className="section-y relative bg-white">
       <div className="container-x">
-        <div className="grid-12 items-end gap-y-6">
-          <div className="col-span-4 lg:col-span-7">
+        <div className="grid-12 gap-y-8 lg:items-end">
+          <div className="col-span-4 lg:col-span-6">
             <Eyebrow>{t('kicker')}</Eyebrow>
-            <h2 id="specialties-title" className="text-h1 mt-5 max-w-[16ch]" data-reveal="text">
-              {t('title')}
+            <h2 id="specialties-title" className="text-h1 mt-5 max-w-[14ch]" data-reveal="text">
+              {t.rich('title', { em: (c) => <em className="text-teal">{c}</em> })}
             </h2>
           </div>
-          <div className="col-span-4 lg:col-span-4 lg:col-start-9" data-reveal="fade">
-            <p className="text-charcoal">{t('lead')}</p>
-            <ButtonLink href="/treatments" variant="text" arrow className="mt-3">
-              {t('all')}
-            </ButtonLink>
+          <div className="col-span-4 lg:col-span-5 lg:col-start-8 lg:border-l lg:border-line lg:pl-10" data-reveal="fade">
+            <p className="text-lead text-charcoal">{t('lead')}</p>
+            <Link href="/treatments" className="group mt-5 inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-navy">
+              <span className="link-underline">{t('all')}</span>
+              <span aria-hidden className="flex gap-1">
+                <span className="size-1.5 rounded-full bg-teal transition-transform group-hover:translate-x-1" />
+                <span className="size-1.5 rounded-full bg-teal transition-transform delay-75 group-hover:translate-x-1" />
+              </span>
+            </Link>
           </div>
         </div>
-        <div className="mt-12 lg:mt-16" data-reveal="fade">
-          {groups.length > 0 ? <SpecialtyTabs tabs={tabs} panels={panels} label={t('tabsLabel')} /> : <p className="text-charcoal">{tc('contentInReview')}</p>}
+
+        {groups.length === 0 ? (
+          <p className="mt-12 text-charcoal">{tc('contentInReview')}</p>
+        ) : (
+          <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4" data-reveal="stagger">
+            {groups.map((g) => (
+              <li key={g.id} data-reveal-item className="relative flex flex-col rounded-[var(--radius-card)] bg-mist p-6 lg:p-7">
+                {/* corner bracket */}
+                <span aria-hidden className="absolute top-5 left-5 size-3.5 border-t border-l border-teal" />
+                <div className="flex items-start justify-between gap-4 pt-6">
+                  <h3 className="text-[1.375rem] font-medium tracking-[-0.03em]">{g.title[locale]}</h3>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white">
+                    <GroupIcon id={g.id} />
+                  </span>
+                </div>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-charcoal">{g.text[locale]}</p>
+                <ul className="mt-auto space-y-1.5 pt-8">
+                  {g.items.map((tr) => (
+                    <li key={tr.id}>
+                      <Link
+                        href={{ pathname: '/treatments/[slug]', params: { slug: tr.slug[locale] } }}
+                        className="group flex min-h-12 items-center justify-between gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-[0.875rem] font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+                      >
+                        <span className="flex flex-col">
+                          {tr.title[locale]}
+                          <StatusBadge status={tr.status} className="mt-0.5" />
+                        </span>
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-teal transition-colors group-hover:bg-white/15 group-hover:text-white">
+                          <Arrow className="w-4" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-10 flex justify-center">
+          <ButtonLink href="/book-appointment">{tc('consult')}</ButtonLink>
         </div>
       </div>
     </section>

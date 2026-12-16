@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/routing';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { media } from '@/content/media';
 import { PageHero } from '@/components/layout/PageHero';
 import { Accordion } from '@/components/ui/Accordion';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -51,7 +52,7 @@ export default async function FaqPage({ params }: Props) {
           ...(approved.length > 0 ? [faqSchema(approved.map((f) => ({ question: f.question[locale], answer: f.answer[locale] })))] : []),
         ]}
       />
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('faq') }]} />
+      <PageHero image={media.portraitWhiteCoat} eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('faq') }]} />
       <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x grid-12 gap-y-16">
           <div className="col-span-4 lg:col-span-3">

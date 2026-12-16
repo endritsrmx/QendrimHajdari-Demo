@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/routing';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { breadcrumbSchema, clinicSchemas } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { media } from '@/content/media';
 import { PageHero } from '@/components/layout/PageHero';
 import { LocationCard } from '@/components/locations/LocationCard';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
@@ -33,7 +34,7 @@ export default async function LocationsPage({ params }: Props) {
           ]),
         ]}
       />
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('locations') }]} />
+      <PageHero image={media.royalMedicalTeam} eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('locations') }]} />
       <section aria-label={tn('locations')} className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x">
           {/* main content above the fold – rendered immediately (no reveal) so it can paint as LCP */}

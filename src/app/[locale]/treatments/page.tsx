@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { media } from '@/content/media';
 import { PageHero } from "@/components/layout/PageHero";
 import { Illustration } from "@/components/ui/Illustration";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -44,13 +45,13 @@ export default async function TreatmentsPage({ params }: Props) {
           { name: tn("treatments"), url: absoluteUrl(locale, "/treatments") },
         ])}
       />
-      <PageHero
+      <PageHero image={media.orTeamKneeReplacement}
         eyebrow={t("eyebrow")}
         title={t("title")}
         lead={t("lead")}
         crumbs={[{ label: tn("treatments") }]}
         aside={
-          <p className="border-l border-teal pl-5 text-[0.875rem] text-charcoal">
+          <p className="leading-relaxed">
             {t("spectrumNote")}
           </p>
         }
@@ -69,6 +70,7 @@ export default async function TreatmentsPage({ params }: Props) {
               return (
                 <section
                   key={g.id}
+                  id={g.id}
                   aria-labelledby={`group-${g.id}`}
                   className="grid-12 gap-y-8 rounded-[var(--radius-media)] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-10 lg:p-12"
                 >

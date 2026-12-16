@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 export async function GET() {
   const [serif, sans] = await Promise.all([
     readFile(join(process.cwd(), 'src/assets/newsreader-latin-500-normal.woff')),
-    readFile(join(process.cwd(), 'src/assets/instrument-sans-latin-500-normal.woff')),
+    readFile(join(process.cwd(), 'src/assets/plus-jakarta-sans-latin-500-normal.woff')),
   ]);
   return new ImageResponse(
     (
@@ -24,7 +24,7 @@ export async function GET() {
               <div style={{ fontFamily: 'Newsreader', fontSize: 40 }}>Dr. Qëndrim Hajdari</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
                 <div style={{ width: 28, height: 1, background: '#0C6E7E' }} />
-                <div style={{ fontFamily: 'Instrument', fontSize: 15, letterSpacing: 6, color: '#3E505B' }}>ORTOPED</div>
+                <div style={{ fontFamily: 'Jakarta', fontSize: 15, letterSpacing: 6, color: '#3E505B' }}>ORTOPED</div>
                 <div style={{ width: 28, height: 1, background: '#0C6E7E' }} />
               </div>
             </div>
@@ -33,7 +33,7 @@ export async function GET() {
             <div>Saktësi në ortopedi.</div>
             <div style={{ color: '#0C6E7E' }}>Besim në çdo lëvizje.</div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontFamily: 'Instrument', fontSize: 22, color: '#3E505B' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontFamily: 'Jakarta', fontSize: 22, color: '#3E505B' }}>
             <div style={{ display: 'flex', background: '#0C6E7E', color: '#FFFFFF', borderRadius: 999, padding: '12px 26px' }}>+383 45 592 399</div>
             Prishtinë &amp; Gjilan
           </div>
@@ -48,7 +48,7 @@ export async function GET() {
       height: 630,
       fonts: [
         { name: 'Newsreader', data: serif, weight: 500, style: 'normal' },
-        { name: 'Instrument', data: sans, weight: 500, style: 'normal' },
+        { name: 'Jakarta', data: sans, weight: 500, style: 'normal' },
       ],
     },
   );

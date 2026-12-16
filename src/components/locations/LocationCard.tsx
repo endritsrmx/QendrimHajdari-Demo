@@ -28,8 +28,8 @@ export async function LocationCard({
   const H = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-media)] bg-white shadow-[inset_0_0_0_1px_var(--color-line)]" data-reveal-item>
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-white p-2 shadow-[inset_0_0_0_1px_var(--color-line)]" data-reveal-item>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.125rem]">
         <div className="h-full w-full">
           {location.image ? (
             <div className="relative h-full w-full bg-tint">
@@ -40,7 +40,7 @@ export async function LocationCard({
           )}
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-7 sm:p-10">
+      <div className="flex flex-1 flex-col p-5 sm:p-8">
         <p className="text-kicker flex items-center gap-2 text-teal">
           <MapPin aria-hidden className="size-3.5" strokeWidth={2} />
           {location.city[locale]}, {location.country[locale]}
@@ -91,10 +91,12 @@ export async function LocationCard({
         <div className="mt-auto flex flex-col items-start gap-x-8 gap-y-4 pt-10 sm:flex-row sm:flex-wrap sm:items-center">
           <Link
             href={{ pathname: '/book-appointment', query: { location: location.id } }}
-            className={cn(buttonClass('primary'), 'w-full text-center sm:w-auto sm:whitespace-nowrap')}
+            className={cn(buttonClass('primary'), 'w-full pr-1.5 text-center sm:w-auto sm:whitespace-nowrap')}
           >
             {t('bookAtLocation')}
-            <Arrow />
+            <span aria-hidden className="grid size-9 place-items-center rounded-full bg-white/15">
+              <Arrow className="w-4" />
+            </span>
           </Link>
           <a
             href={location.mapsUrl}

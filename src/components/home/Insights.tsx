@@ -1,11 +1,23 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
+import type { Photo as PhotoData } from '@/content/media';
 import { Photo } from '@/components/ui/Photo';
-import { Annotation } from '@/components/ui/Annotation';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { media } from '@/content/media';
+import { cn } from '@/lib/cn';
 
-/** Practice & precision: a calm editorial gallery of the doctor's real photographs. */
+function Tile({ photo, caption, locale, sizes, className }: { photo: PhotoData; caption: string; locale: Locale; sizes: string; className?: string }) {
+  return (
+    <figure className={cn('relative min-h-[20rem] overflow-hidden rounded-[var(--radius-card)] bg-tint', className)} data-reveal="image">
+      <div className="absolute inset-0" data-reveal-zoom>
+        <Photo photo={photo} locale={locale} sizes={sizes} />
+      </div>
+      <figcaption className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-navy-deep/60 px-4 py-2 text-[0.8125rem] font-medium text-white backdrop-blur-md">{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** Practice & precision: a photo bento of the doctor's real photographs with frosted captions. */
 export async function Insights() {
   const t = await getTranslations('home.insights');
   const ta = await getTranslations('about');
@@ -26,39 +38,11 @@ export async function Insights() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-6">
-          <figure className="flex flex-col lg:col-span-7" data-reveal="image">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-tint lg:aspect-auto lg:flex-1">
-              <div className="absolute inset-0" data-reveal-zoom>
-                <Photo photo={media.orTeamKneeReplacement} locale={locale} sizes="(min-width: 1024px) 56vw, 92vw" />
-              </div>
-            </div>
-            <figcaption className="mt-4">
-              <Annotation>{ta('captionTheatre')}</Annotation>
-            </figcaption>
-          </figure>
-          <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
-            <figure data-reveal="image">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-tint lg:aspect-[5/4]">
-                <div className="absolute inset-0" data-reveal-zoom>
-                  <Photo photo={media.workshopKnee} locale={locale} sizes="(min-width: 1024px) 38vw, 46vw" />
-                </div>
-              </div>
-              <figcaption className="mt-4">
-                <Annotation>{ta('captionTraining')}</Annotation>
-              </figcaption>
-            </figure>
-            <figure data-reveal="image">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-tint lg:aspect-[5/4]">
-                <div className="absolute inset-0" data-reveal-zoom>
-                  <Photo photo={media.orTeamScrubs} locale={locale} sizes="(min-width: 1024px) 38vw, 46vw" />
-                </div>
-              </div>
-              <figcaption className="mt-4">
-                <Annotation>{ta('captionTeam')}</Annotation>
-              </figcaption>
-            </figure>
-          </div>
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:h-[44rem] lg:grid-cols-12 lg:grid-rows-2">
+          <Tile photo={media.orTeamKneeReplacement} caption={ta('captionTheatre')} locale={locale} sizes="(min-width: 1024px) 42vw, 92vw" className="sm:col-span-2 sm:min-h-[28rem] lg:col-span-5 lg:row-span-2" />
+          <Tile photo={media.workshopKnee} caption={ta('captionTraining')} locale={locale} sizes="(min-width: 1024px) 30vw, 46vw" className="lg:col-span-4 lg:row-span-2" />
+          <Tile photo={media.orTeamScrubs} caption={ta('captionTeam')} locale={locale} sizes="(min-width: 1024px) 25vw, 46vw" className="lg:col-span-3" />
+          <Tile photo={media.surgeryInProgress} caption={media.surgeryInProgress.alt[locale]} locale={locale} sizes="(min-width: 1024px) 25vw, 92vw" className="sm:col-span-2 lg:col-span-3" />
         </div>
       </div>
     </section>

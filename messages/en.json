@@ -128,10 +128,14 @@
       "sub": "Orthopaedic and trauma care focused on the knee, the joints and sports injuries – with clear explanations and decisions made together.",
       "locations": "Consultations in Prishtina and Gjilan",
       "portraitAlt": "Dr. Qëndrim Hajdari",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "badge": "Orthopaedic & Trauma Surgeon · Prishtina & Gjilan",
+      "cardLocations": "Locations",
+      "cardAreas": "Core areas",
+      "cardAll": "All specialties"
     },
     "doctor": {
-      "kicker": "The doctor",
+      "kicker": "About the doctor",
       "title": "Dr. Qëndrim Hajdari",
       "lead": "Dedicated to orthopaedic care and patient-centred decisions.",
       "text": "Every orthopaedic question deserves time and a clear explanation. The aim is to understand your symptoms precisely, explain the possible options transparently and reach decisions together that fit your everyday life, your activity and your goals.",
@@ -140,11 +144,14 @@
       "factLocationsText": "Royal Medical in Prishtina and Ortopedia Dora in Gjilan",
       "factAreas": "Specialty areas",
       "factAreasText": "From knee injuries to trauma surgery and sports medicine",
-      "pillarsLabel": "Core areas"
+      "pillarsLabel": "Core areas",
+      "statementA": "Orthopaedic and trauma care focused on the knee, the joints and sports injuries –",
+      "statementB": "with time for your questions, clear explanations and decisions made together.",
+      "photoLabel": "Your doctor"
     },
     "specialties": {
       "kicker": "Specialties",
-      "title": "Specialised care, joint by joint.",
+      "title": "Specialised care, <em>joint by joint.</em>",
       "lead": "Topic areas within orthopaedics, trauma surgery and sports medicine. The specific treatment spectrum is confirmed individually.",
       "all": "All specialties",
       "tabsLabel": "Specialties by joint",
@@ -153,7 +160,7 @@
     },
     "journey": {
       "kicker": "Patient journey",
-      "title": "From diagnosis to an active return",
+      "title": "From diagnosis to an <em>active return</em>",
       "note": "An example of how a first consultation is typically organised – not a commitment to a specific treatment.",
       "steps": {
         "1": {
@@ -172,7 +179,10 @@
           "title": "Guided rehabilitation",
           "text": "Recovery is planned step by step and adjusted to progress – without guaranteed timelines."
         }
-      }
+      },
+      "stepLabel": "Step {n}",
+      "stepsCount": "4 steps",
+      "ctaKicker": "Ready for the first step?"
     },
     "insights": {
       "kicker": "In practice",
@@ -185,7 +195,7 @@
     },
     "contact": {
       "kicker": "Locations & contact",
-      "title": "Two locations, one standard of care.",
+      "title": "Two locations, <em>one standard of care.</em>",
       "lead": "Consultations in Prishtina and Gjilan. Call directly or send an enquiry – we will get back to you as soon as possible.",
       "callTitle": "Call directly",
       "formTitle": "Send an enquiry"

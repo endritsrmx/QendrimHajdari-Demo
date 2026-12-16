@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Phone } from 'lucide-react';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Arrow } from '@/components/ui/Arrow';
 import { ButtonLink, PhoneButton, telHref } from '@/components/ui/Button';
 import { specialtyGroups } from '@/content/specialties';
@@ -13,6 +12,8 @@ import { Link } from '@/i18n/navigation';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { GroupIcon } from '@/components/ui/GroupIcon';
+import { KneeMark } from '@/components/brand/Logo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Illustration } from '@/components/ui/Illustration';
 import { Photo } from '@/components/ui/Photo';
@@ -101,46 +102,50 @@ export default async function TreatmentPage({ params }: Props) {
         ]}
       />
 
-      {/* 1 · Treatment hero */}
-      <section aria-labelledby="page-title" className="relative overflow-hidden bg-white pt-28 pb-14 lg:pt-40 lg:pb-24">
-        <div aria-hidden className="absolute top-0 right-0 hidden h-full w-[38%] rounded-bl-[12rem] bg-tint lg:block" />
-        <div className="container-x relative">
-          <div data-reveal="fade" data-reveal-start="top 100%">
-            <Breadcrumbs items={[{ label: tn('treatments'), href: '/treatments' }, { label: tr.title[locale] }]} />
-          </div>
-          <div className="grid-12 mt-14 items-end gap-y-12 lg:mt-20">
-            <div className="col-span-4 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2" data-reveal="fade" data-reveal-start="top 100%">
-                {group && <Eyebrow>{group.title[locale]}</Eyebrow>}
-                <StatusBadge status={tr.status} />
-              </div>
-              <h1 id="page-title" className="text-h1 mt-7 hyphens-auto break-words" lang={locale} data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
-                <span className="reveal-mask"><span>{tr.title[locale]}</span></span>
-              </h1>
-              <p className="text-lead mt-8 max-w-2xl text-charcoal" data-reveal="fade" data-reveal-delay="0.35" data-reveal-start="top 100%">
-                {tr.heroLead[locale]}
-              </p>
-              <div className="mt-10" data-reveal="fade" data-reveal-delay="0.5" data-reveal-start="top 100%">
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href="/book-appointment">{tc('consult')}</ButtonLink>
-                  <PhoneButton label={tn('callAria', { phone: brand.phone })} />
-                </div>
-              </div>
+      {/* 1 · Treatment hero – navy frame, white media card */}
+      <section aria-labelledby="page-title" className="on-dark frame relative mt-2 bg-navy-deep text-white lg:mt-3">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(110%_90%_at_100%_0%,rgb(12_110_126/0.55),transparent_60%)]" />
+        <KneeMark tone="ice" strokeWidth={0.6} className="pointer-events-none absolute -bottom-40 -left-32 hidden size-[30rem] opacity-[0.08] lg:block" />
+        <div className="relative grid gap-10 px-5 pt-32 pb-6 sm:px-8 lg:grid-cols-12 lg:items-end lg:px-12 lg:pt-40 lg:pb-12">
+          <div className="lg:col-span-7 lg:pb-4">
+            <div data-reveal="fade" data-reveal-start="top 100%">
+              <Breadcrumbs tone="light" items={[{ label: tn('treatments'), href: '/treatments' }, { label: tr.title[locale] }]} />
             </div>
-            <div className={`col-span-4 aspect-[4/5] overflow-hidden bg-white shadow-[inset_0_0_0_1px_var(--color-line)] lg:col-span-4 lg:col-start-9 ${tr.heroPhoto ? 'arch' : 'rounded-[var(--radius-media)]'}`} data-reveal="image" data-reveal-delay="0.2" data-reveal-start="top 100%">
-              {tr.heroPhoto ? (
-                <div className="relative h-full w-full bg-tint" data-reveal-zoom>
-                  <Photo photo={media[tr.heroPhoto]} locale={locale} priority sizes="(min-width: 1024px) 30vw, 92vw" />
-                </div>
-              ) : (
-                <Illustration id={tr.illustration} label={tr.title[locale]} caption={tc('illustration')} tone="white" />
+            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal="fade" data-reveal-start="top 100%">
+              {group && (
+                <span className="glass inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-kicker text-white">
+                  <span className="grid size-8 place-items-center rounded-full bg-white">
+                    <GroupIcon id={group.id} className="size-5" />
+                  </span>
+                  {group.title[locale]}
+                </span>
               )}
+              <StatusBadge status={tr.status} className="text-ice" />
             </div>
+            <h1 id="page-title" className="text-h1 mt-6 hyphens-auto break-words text-white" lang={locale} data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
+              <span className="reveal-mask"><span>{tr.title[locale]}</span></span>
+            </h1>
+            <p className="text-lead mt-6 max-w-2xl text-white/80" data-reveal="fade" data-reveal-delay="0.35" data-reveal-start="top 100%">
+              {tr.heroLead[locale]}
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal="fade" data-reveal-delay="0.5" data-reveal-start="top 100%">
+              <ButtonLink href="/book-appointment" variant="light" arrow>{tc('consult')}</ButtonLink>
+              <PhoneButton variant="glass" label={tn('callAria', { phone: brand.phone })} />
+            </div>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-white lg:col-span-4 lg:col-start-9" data-reveal="image" data-reveal-delay="0.2" data-reveal-start="top 100%">
+            {tr.heroPhoto ? (
+              <div className="relative h-full w-full bg-tint" data-reveal-zoom>
+                <Photo photo={media[tr.heroPhoto]} locale={locale} priority sizes="(min-width: 1024px) 30vw, 92vw" />
+              </div>
+            ) : (
+              <Illustration id={tr.illustration} label={tr.title[locale]} caption={tc('illustration')} tone="white" />
+            )}
           </div>
         </div>
       </section>
 
-      <div className="bg-white">
+      <div className="bg-mist">
         <div className="container-x grid-12 section-y gap-y-12">
           {/* sticky table of contents */}
           <nav aria-label={t('onThisPage')} className="col-span-4 hidden lg:col-span-3 lg:block">
@@ -156,12 +161,12 @@ export default async function TreatmentPage({ params }: Props) {
                 ))}
               </ol>
               <div className="on-dark mt-10 rounded-[var(--radius-card)] bg-navy p-6 text-ice">
-                <p className="font-serif text-[1.25rem] leading-snug text-white">{tc('consult')}</p>
+                <p className="text-[1.25rem] leading-snug font-medium tracking-[-0.03em] text-white">{tc('consult')}</p>
                 <a href={telHref()} className="font-num mt-4 flex items-center gap-2 text-[0.9375rem] text-white hover:text-ice">
                   <Phone aria-hidden className="size-4" strokeWidth={1.75} />
                   {brand.phone}
                 </a>
-                <ButtonLink href="/book-appointment" variant="light" className="mt-5 w-full px-4 text-[0.875rem]">
+                <ButtonLink href="/book-appointment" variant="light" arrow className="mt-5 w-full pl-4 text-[0.875rem]">
                   {tn('book')}
                 </ButtonLink>
               </div>

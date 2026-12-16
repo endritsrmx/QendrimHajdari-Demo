@@ -3,11 +3,10 @@ import { Link } from '@/i18n/navigation';
 import { legalNav } from '@/config/navigation';
 import { locations } from '@/config/locations';
 import { brand } from '@/config/brand';
-import { Logo } from '@/components/brand/Logo';
+import { KneeMark, Logo } from '@/components/brand/Logo';
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher';
 import { InstagramIcon } from '@/components/ui/InstagramIcon';
-import { PhoneButton, buttonClass, telHref } from '@/components/ui/Button';
-import { Wave } from '@/components/ui/Wave';
+import { ButtonLink, PhoneButton, telHref } from '@/components/ui/Button';
 import { specialtyGroups, treatmentShortTitles } from '@/content/specialties';
 import { treatmentSlugs } from '@/content/treatment-slugs';
 import { cn } from '@/lib/cn';
@@ -30,21 +29,21 @@ export async function Footer() {
   const linkCls = 'inline-flex min-h-10 items-center text-[0.9375rem] text-ice transition-colors hover:text-white';
 
   return (
-    <footer id="site-footer" className="on-dark relative text-ice">
-      <Wave className="text-navy" />
-      <div className="bg-navy pb-28 lg:pb-10">
-        <div className="container-x">
+    <footer id="site-footer" className="on-dark relative px-2 pb-2 text-ice lg:px-3 lg:pb-3">
+      <div className="relative overflow-hidden rounded-[1.5rem] bg-navy pb-28 lg:rounded-[var(--radius-frame)] lg:pb-10">
+        <KneeMark tone="ice" strokeWidth={0.6} className="pointer-events-none absolute -top-40 -right-40 size-[42rem] opacity-[0.07]" />
+        <div className="container-x relative">
           {/* closing call to action */}
           <div className="flex flex-col gap-8 border-b border-navy-line pt-10 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pt-14 lg:pb-20">
             <div>
-              <p className="text-kicker text-ice">{tc('cities')}</p>
-              <p className="text-h1 mt-4 max-w-[14ch] font-serif text-white">{tc('consult')}</p>
+              <p className="text-kicker flex items-center gap-2.5 text-ice"><span aria-hidden className="size-1.5 rotate-45 bg-ice" />{tc('cities')}</p>
+              <p className="text-display mt-4 max-w-[12ch] text-white">{tc('consult')}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/book-appointment" className={buttonClass('light')}>
+              <ButtonLink href="/book-appointment" variant="light" arrow>
                 {tc('consult')}
-              </Link>
-              <PhoneButton variant="outline-light" label={tn('callAria', { phone: brand.phone })} />
+              </ButtonLink>
+              <PhoneButton variant="glass" label={tn('callAria', { phone: brand.phone })} />
             </div>
           </div>
 
@@ -65,7 +64,7 @@ export async function Footer() {
             </div>
 
             <nav aria-label={tn('treatments')} className="col-span-4 sm:col-span-2 lg:col-span-3 lg:col-start-6">
-              <h2 className="text-kicker mb-5 font-sans text-white">{tn('treatments')}</h2>
+              <h2 className="text-caps mb-5 font-sans text-white">{tn('treatments')}</h2>
               <ul>
                 {specialtyGroups.flatMap((g) => g.treatments).map((id) => (
                   <li key={id}>
@@ -78,7 +77,7 @@ export async function Footer() {
             </nav>
 
             <nav aria-label={tn('footerNav')} className="col-span-4 sm:col-span-2 lg:col-span-2">
-              <h2 className="text-kicker mb-5 font-sans text-white">{t('navigation')}</h2>
+              <h2 className="text-caps mb-5 font-sans text-white">{t('navigation')}</h2>
               <ul>
                 {PAGES.map((item) => (
                   <li key={item.href}>
@@ -91,7 +90,7 @@ export async function Footer() {
             </nav>
 
             <div className="col-span-4 lg:col-span-2">
-              <h2 className="text-kicker mb-5 font-sans text-white">{t('contact')}</h2>
+              <h2 className="text-caps mb-5 font-sans text-white">{t('contact')}</h2>
               <a href={telHref()} className="font-num tap-area text-[1.0625rem] text-white hover:text-ice">
                 {brand.phone}
               </a>

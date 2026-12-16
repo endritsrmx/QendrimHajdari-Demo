@@ -1,116 +1,101 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { MapPin } from "lucide-react";
-import type { Locale } from "@/i18n/routing";
-import { Photo } from "@/components/ui/Photo";
-import { ButtonLink, PhoneButton } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Arcs } from "@/components/ui/Wave";
-import { KneeMark } from "@/components/brand/Logo";
-import { media } from "@/content/media";
-import { brand } from "@/config/brand";
+import { getLocale, getTranslations } from 'next-intl/server';
+import { MapPin, Plus } from 'lucide-react';
+import type { Locale } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
+import { Photo } from '@/components/ui/Photo';
+import { ButtonLink, PhoneButton } from '@/components/ui/Button';
+import { media } from '@/content/media';
+import { brand } from '@/config/brand';
+import { locations } from '@/config/locations';
+import { specialtyGroups } from '@/content/specialties';
+import { cn } from '@/lib/cn';
 
+/**
+ * Full-bleed photographic hero inside a rounded frame. The headline sits on a navy gradient,
+ * two white fact cards (real facts only: locations + core areas) anchor the lower right.
+ */
 export async function Hero() {
-  const t = await getTranslations("home.hero");
-  const tc = await getTranslations("common");
-  const tn = await getTranslations("nav");
+  const t = await getTranslations('home.hero');
+  const tc = await getTranslations('common');
+  const tn = await getTranslations('nav');
   const locale = (await getLocale()) as Locale;
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-white pt-[6.5rem] lg:pt-[7.5rem]"
-    >
-      {/* soft ice-teal plane + rings behind the portrait */}
+    <section aria-labelledby="hero-title" className="frame relative mt-2 bg-navy-deep text-white lg:mt-3">
+      {/* photograph: full width on mobile, right-aligned on desktop so the headline never covers the doctor */}
+      <div className="absolute inset-x-0 top-0 h-[58%] sm:h-auto sm:inset-y-0 lg:left-[30%]">
+        <Photo photo={media.portraitOperatingRoom} locale={locale} priority sizes="(min-width: 1024px) 70vw, 100vw" className="!object-[50%_22%]" />
+      </div>
       <div
         aria-hidden
-        className="absolute top-0 right-0 bottom-0 hidden w-[44%] rounded-bl-[12rem] bg-tint lg:block"
+        className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-navy-deep)_42%,rgb(9_61_85/0.55)_58%,rgb(9_61_85/0)_75%)] sm:bg-[linear-gradient(0deg,rgb(9_61_85/0.96)_0%,rgb(9_61_85/0.6)_42%,rgb(9_61_85/0.1)_72%)] lg:bg-[linear-gradient(90deg,var(--color-navy-deep)_30%,rgb(9_61_85/0.72)_46%,rgb(9_61_85/0)_68%)]"
       />
-      <Arcs className="absolute top-[18%] right-[-8rem] hidden size-[46rem] text-ice lg:block" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-[linear-gradient(0deg,rgb(9_61_85/0.8),transparent)] lg:block" />
 
-      <div className="container-x relative grid-12 items-center gap-y-12 pb-14 lg:min-h-[calc(100svh-7.5rem)] lg:pb-20">
-        <div className="col-span-4 lg:col-span-7 lg:pr-6">
-          <div data-reveal="fade" data-reveal-start="top 100%">
-            <Eyebrow>{t("kicker")}</Eyebrow>
-          </div>
-          <h1
-            id="hero-title"
-            className="text-display mt-6 lg:mt-8"
-            data-reveal="lines"
-            data-reveal-delay="0.1"
-            data-reveal-start="top 100%"
-          >
-            <span className="reveal-mask">
-              <span>{t("line1")}</span>
-            </span>
-            <span className="reveal-mask">
-              <span className="text-teal italic">{t("line2")}</span>
-            </span>
-          </h1>
-          <p
-            className="text-lead mt-7 max-w-[36rem] text-charcoal lg:mt-9"
-            data-reveal="fade"
-            data-reveal-delay="0.35"
-            data-reveal-start="top 100%"
-          >
-            {t("sub")}
-          </p>
-          <div
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-            data-reveal="fade"
-            data-reveal-delay="0.45"
-            data-reveal-start="top 100%"
-          >
-            <ButtonLink href="/book-appointment">{tc("consult")}</ButtonLink>
-            <PhoneButton label={tn("callAria", { phone: brand.phone })} />
-          </div>
-          <p
-            className="mt-8 flex items-center gap-2.5 text-[0.9375rem] text-charcoal"
-            data-reveal="fade"
-            data-reveal-delay="0.55"
-            data-reveal-start="top 100%"
-          >
-            <MapPin
-              aria-hidden
-              className="size-4 text-teal"
-              strokeWidth={1.75}
-            />
-            {t("locations")}
-          </p>
-        </div>
-
-        <div
-          className="relative col-span-4 lg:col-span-5"
-          data-reveal="image"
-          data-reveal-delay="0.2"
-          data-reveal-start="top 100%"
-        >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] lg:max-h-[74svh] lg:max-w-none">
-            <div
-              aria-hidden
-              className="arch absolute inset-0 translate-x-3 -translate-y-3 border border-teal/40 lg:translate-x-5 lg:-translate-y-5"
-            />
-            <div className="arch absolute inset-0 overflow-hidden bg-tint shadow-[0_30px_60px_-30px_rgb(12_77_106/0.45)]">
-              <div className="absolute inset-0" data-reveal-zoom>
-                <Photo
-                  photo={media.portraitOperatingRoom}
-                  locale={locale}
-                  priority
-                  sizes="(min-width: 1024px) 38vw, 92vw"
-                />
-              </div>
+      <div className="relative flex min-h-[max(44rem,calc(100svh-1rem))] flex-col justify-end px-5 pt-32 pb-6 sm:px-8 lg:min-h-[max(46rem,calc(100svh-1.5rem))] lg:px-12 lg:pb-12">
+        <div className="grid items-end gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="max-w-[46rem]">
+            <p className="glass text-kicker inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-white" data-reveal="fade" data-reveal-start="top 100%">
+              <span aria-hidden className="size-1.5 rotate-45 bg-ice" />
+              <span className="sm:hidden">{tc('specialty')}</span>
+              <span className="hidden sm:inline">{t('badge')}</span>
+            </p>
+            <h1 id="hero-title" className="text-display mt-6 text-white" data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
+              <span className="reveal-mask">
+                <span>{t('line1')}</span>
+              </span>
+              <span className="reveal-mask">
+                <em className="text-ice">{t('line2')}</em>
+              </span>
+            </h1>
+            <p className="text-lead mt-6 max-w-[34rem] text-white/80" data-reveal="fade" data-reveal-delay="0.35" data-reveal-start="top 100%">
+              {t('sub')}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-reveal="fade" data-reveal-delay="0.45" data-reveal-start="top 100%">
+              <ButtonLink href="/book-appointment" variant="light" arrow>
+                {tc('consult')}
+              </ButtonLink>
+              <PhoneButton variant="glass" label={tn('callAria', { phone: brand.phone })} />
             </div>
           </div>
-          {/* signature card */}
-          <div className="absolute bottom-6 left-4 flex items-center gap-3.5 rounded-2xl bg-white/95 py-3 pr-5 pl-3 shadow-[0_0_0_1px_var(--color-line),0_20px_40px_-24px_rgb(12_77_106/0.45)] sm:left-[calc(50%-15rem+1rem)] lg:-left-10 lg:bottom-12">
-            <KneeMark className="size-11" />
-            <span className="flex flex-col">
-              <span className="font-serif text-[1.0625rem] leading-tight text-navy">
-                {brand.displayName}
-              </span>
-              <span className="text-[0.8125rem] text-charcoal">
-                {tc("specialty")}
-              </span>
-            </span>
+
+          {/* fact cards – only facts from the repository */}
+          <div className="hidden gap-3 sm:grid sm:grid-cols-2 xl:w-[31rem]" data-reveal="stagger" data-reveal-start="top 100%">
+            <div data-reveal-item className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-white p-6 text-navy">
+              <p className="text-kicker text-charcoal">{t('cardLocations')}</p>
+              <div>
+                <p className="font-num text-[3.25rem] leading-none text-navy">{String(locations.length).padStart(2, '0')}</p>
+                <ul className="mt-4 space-y-1 text-[0.875rem] text-charcoal">
+                  {locations.map((l) => (
+                    <li key={l.id} className="flex items-center gap-2">
+                      <MapPin aria-hidden className="size-3.5 text-teal" strokeWidth={1.75} />
+                      {l.city[locale]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div data-reveal-item className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-white p-6 text-navy">
+              <p className="text-kicker text-charcoal">{t('cardAreas')}</p>
+              <ul className="flex flex-col items-start gap-2">
+                {specialtyGroups.map((g, i) => (
+                  <li key={g.id}>
+                    <Link
+                      href={{ pathname: '/treatments', hash: g.id }}
+                      className={cn(
+                        'group inline-flex min-h-9 items-center gap-2 rounded-full py-1 pr-1 pl-3.5 text-[0.8125rem] font-medium text-navy transition-colors',
+                        i === 0 ? 'bg-ice/70' : 'bg-tint hover:bg-ice/60',
+                      )}
+                    >
+                      {g.title[locale]}
+                      <span aria-hidden className="grid size-7 place-items-center rounded-full bg-white text-teal transition-transform duration-200 group-hover:rotate-90">
+                        <Plus className="size-3.5" strokeWidth={2} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

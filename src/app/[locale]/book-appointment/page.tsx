@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/seo';
+import { media } from '@/content/media';
 import { PageHero } from '@/components/layout/PageHero';
 import { BookingFlow } from '@/components/booking/BookingFlow';
 import { MedicalNotice } from '@/components/ui/MedicalNotice';
@@ -22,7 +23,7 @@ export default async function BookPage({ params }: Props) {
   const tn = await getTranslations('nav');
   return (
     <>
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('book') }]} />
+      <PageHero image={media.orTeamScrubs} eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} crumbs={[{ label: tn('book') }]} />
       <section className="bg-mist pt-16 pb-[var(--section-y)] lg:pt-24">
         <div className="container-x">
           <Suspense fallback={<div className="min-h-96" aria-busy="true" />}>

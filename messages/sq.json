@@ -128,10 +128,14 @@
       "sub": "Kujdes ortopedik dhe traumatologjik me fokus te gjuri, nyjet dhe lëndimet sportive – me shpjegime të qarta dhe vendime të marra së bashku.",
       "locations": "Konsulta në Prishtinë dhe Gjilan",
       "portraitAlt": "Dr. Qëndrim Hajdari",
-      "scroll": "Lëviz poshtë"
+      "scroll": "Lëviz poshtë",
+      "badge": "Ortoped & Traumatolog · Prishtinë & Gjilan",
+      "cardLocations": "Lokacione",
+      "cardAreas": "Fushat kryesore",
+      "cardAll": "Të gjitha trajtimet"
     },
     "doctor": {
-      "kicker": "Mjeku",
+      "kicker": "Rreth mjekut",
       "title": "Dr. Qëndrim Hajdari",
       "lead": "I përkushtuar ndaj kujdesit ortopedik dhe vendimeve të përqendruara te pacienti.",
       "text": "Çdo pyetje ortopedike meriton kohë dhe një shpjegim të qartë. Qëllimi është të kuptojmë saktë ankesat tuaja, të shpjegojmë me transparencë mundësitë dhe të marrim së bashku vendime që i përshtaten jetës, aktivitetit dhe qëllimeve tuaja.",
@@ -140,11 +144,14 @@
       "factLocationsText": "Royal Medical në Prishtinë dhe Ortopedia Dora në Gjilan",
       "factAreas": "Fusha trajtimi",
       "factAreasText": "Nga lëndimet e gjurit deri te traumatologjia dhe mjekësia sportive",
-      "pillarsLabel": "Fushat kryesore"
+      "pillarsLabel": "Fushat kryesore",
+      "statementA": "Kujdes ortopedik dhe traumatologjik me fokus te gjuri, nyjet dhe lëndimet sportive –",
+      "statementB": "me kohë për pyetjet tuaja, shpjegime të qarta dhe vendime të marra së bashku.",
+      "photoLabel": "Mjeku juaj"
     },
     "specialties": {
       "kicker": "Trajtimet",
-      "title": "Trajtim i specializuar, nyje pas nyje.",
+      "title": "Trajtim i specializuar, <em>nyje pas nyje.</em>",
       "lead": "Fusha tematike në ortopedi, traumatologji dhe mjekësi sportive. Gama konkrete e trajtimeve konfirmohet individualisht.",
       "all": "Të gjitha trajtimet",
       "tabsLabel": "Fushat sipas nyjes",
@@ -153,7 +160,7 @@
     },
     "journey": {
       "kicker": "Rruga e pacientit",
-      "title": "Nga diagnoza te rikthimi aktiv",
+      "title": "Nga diagnoza te <em>rikthimi aktiv</em>",
       "note": "Një shembull se si organizohet zakonisht konsulta e parë – jo një zotim për një trajtim të caktuar.",
       "steps": {
         "1": {
@@ -172,7 +179,10 @@
           "title": "Rehabilitim i shoqëruar",
           "text": "Rikuperimi planifikohet hap pas hapi dhe përshtatet sipas progresit – pa afate të garantuara."
         }
-      }
+      },
+      "stepLabel": "Hapi {n}",
+      "stepsCount": "4 hapa",
+      "ctaKicker": "Gati për hapin e parë?"
     },
     "insights": {
       "kicker": "Praktika",
@@ -185,7 +195,7 @@
     },
     "contact": {
       "kicker": "Lokacionet & kontakti",
-      "title": "Dy lokacione, i njëjti standard kujdesi.",
+      "title": "Dy lokacione, <em>i njëjti standard kujdesi.</em>",
       "lead": "Konsulta në Prishtinë dhe Gjilan. Telefononi direkt ose dërgoni një kërkesë – do t’ju kontaktojmë sa më shpejt.",
       "callTitle": "Telefononi direkt",
       "formTitle": "Dërgoni një kërkesë"

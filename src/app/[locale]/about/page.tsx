@@ -14,9 +14,8 @@ import { LocationsSection } from '@/components/home/LocationsSection';
 import { doctor } from '@/content/doctor';
 import { pillars } from '@/content/home';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Arcs } from '@/components/ui/Wave';
 import { ButtonLink, PhoneButton } from '@/components/ui/Button';
-import { KneeMark, Specialty } from '@/components/brand/Logo';
+import { Specialty } from '@/components/brand/Logo';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -54,37 +53,32 @@ export default async function AboutPage({ params }: Props) {
         ]}
       />
 
-      {/* 1 · Editorial hero with arch portrait */}
-      <section aria-labelledby="page-title" className="relative overflow-hidden bg-white pt-32 pb-20 lg:pt-44 lg:pb-28">
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[38%] bg-tint lg:block" />
-        <Arcs className="pointer-events-none absolute -right-40 -bottom-40 hidden size-[42rem] text-ice lg:block" />
-        <div className="container-x relative">
+      {/* 1 · Photographic hero in the rounded frame */}
+      <section aria-labelledby="page-title" className="on-dark frame relative mt-2 bg-navy-deep text-white lg:mt-3">
+        <div className="absolute inset-x-0 top-0 h-[60%] md:h-auto md:inset-y-0 md:left-[42%]">
+          <Photo photo={media.portraitWhiteCoat} locale={locale} priority sizes="(min-width: 768px) 58vw, 100vw" />
+        </div>
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-navy-deep)_45%,rgb(9_61_85/0.5)_62%,rgb(9_61_85/0)_80%)] md:bg-[linear-gradient(90deg,var(--color-navy-deep)_42%,rgb(9_61_85/0.55)_60%,rgb(9_61_85/0)_82%)]"
+        />
+        <div className="relative flex min-h-[max(40rem,calc(100svh-1rem))] flex-col justify-end px-5 pt-32 pb-8 sm:px-8 lg:min-h-[44rem] lg:px-12 lg:pb-14">
           <div data-reveal="fade" data-reveal-start="top 100%">
-            <Breadcrumbs items={[{ label: tn('about') }]} />
+            <Breadcrumbs tone="light" items={[{ label: tn('about') }]} />
           </div>
-          <div className="grid-12 mt-12 items-center gap-y-14 lg:mt-16">
-            <div className="col-span-4 lg:col-span-6">
-              <Eyebrow>{t('eyebrow')}</Eyebrow>
-              <h1 id="page-title" className="text-display mt-6" data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
-                <span className="reveal-mask"><span>Dr. Qëndrim</span></span>
-                <span className="reveal-mask"><span>Hajdari</span></span>
-              </h1>
-              <Specialty className="mt-6" label={tc('specialty')} />
-              <p className="text-lead mt-8 max-w-lg text-charcoal" data-reveal="fade" data-reveal-delay="0.4" data-reveal-start="top 100%">
-                {t('lead')}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3" data-reveal="fade" data-reveal-delay="0.5" data-reveal-start="top 100%">
-                <ButtonLink href="/book-appointment" arrow>{tc('consult')}</ButtonLink>
-                <PhoneButton />
-              </div>
-            </div>
-            <div className="relative col-span-4 lg:col-span-5 lg:col-start-8">
-              <div aria-hidden className="arch absolute inset-0 mx-auto max-w-[30rem] translate-x-5 -translate-y-5 border border-teal/40" />
-              <div className="arch relative mx-auto aspect-[3/4] max-w-[30rem] overflow-hidden bg-tint" data-reveal="image" data-reveal-delay="0.2" data-reveal-start="top 100%">
-                <div className="relative h-full w-full" data-reveal-zoom>
-                  <Photo photo={media.portraitWhiteCoat} locale={locale} priority sizes="(min-width: 1024px) 40vw, 92vw" />
-                </div>
-              </div>
+          <div className="mt-10 max-w-[40rem]">
+            <Eyebrow tone="light">{t('eyebrow')}</Eyebrow>
+            <h1 id="page-title" className="text-display mt-6 text-white" data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
+              <span className="reveal-mask"><span>Dr. Qëndrim</span></span>
+              <span className="reveal-mask"><em className="text-ice">Hajdari</em></span>
+            </h1>
+            <Specialty tone="light" className="mt-6" label={tc('specialty')} />
+            <p className="text-lead mt-6 max-w-lg text-white/80" data-reveal="fade" data-reveal-delay="0.4" data-reveal-start="top 100%">
+              {t('lead')}
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal="fade" data-reveal-delay="0.5" data-reveal-start="top 100%">
+              <ButtonLink href="/book-appointment" variant="light" arrow>{tc('consult')}</ButtonLink>
+              <PhoneButton variant="glass" />
             </div>
           </div>
         </div>
@@ -93,12 +87,14 @@ export default async function AboutPage({ params }: Props) {
       {/* 2 · Personal introduction */}
       <section aria-labelledby="intro-title" className="section-y bg-mist">
         <div className="container-x grid-12 gap-y-10">
-          <div className="col-span-4 lg:col-span-5">
-            <KneeMark className="size-12" />
-            <h2 id="intro-title" className="text-h1 mt-6" data-reveal="text">{t('introTitle')}</h2>
+          <div className="col-span-4 lg:col-span-6">
+            <Eyebrow>{t('introTitle')}</Eyebrow>
+            <h2 id="intro-title" className="mt-6 text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] leading-[1.15] font-medium tracking-[-0.035em]" data-reveal="text">
+              {td('statementA')} <span className="text-navy/40">{td('statementB')}</span>
+            </h2>
           </div>
-          <div className="col-span-4 lg:col-span-6 lg:col-start-7" data-reveal="fade">
-            <p className="font-serif text-[1.375rem] leading-snug text-navy italic lg:text-[1.625rem]">{td('lead')}</p>
+          <div className="col-span-4 lg:col-span-5 lg:col-start-8" data-reveal="fade">
+            <p className="font-serif text-[1.5rem] leading-snug text-teal italic lg:text-[1.75rem]">{td('lead')}</p>
             <p className="mt-6 text-charcoal">{td('text')}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {pillars.map((p) => (
@@ -142,7 +138,7 @@ export default async function AboutPage({ params }: Props) {
       )}
 
       {/* Clinical practice – editorial photo sequence */}
-      <section aria-labelledby="gallery-title" className="section-y bg-tint">
+      <section aria-labelledby="gallery-title" className="section-y bg-white">
         <div className="container-x">
           <h2 id="gallery-title" className="text-h2 max-w-[18ch]" data-reveal="text">
             {t('galleryTitle')}
@@ -172,9 +168,9 @@ export default async function AboutPage({ params }: Props) {
       <section aria-label={`${t('educationTitle')}, ${t('qualificationsTitle')}`} className="section-y bg-white">
         <div className="container-x grid gap-3 md:grid-cols-2">
           {listSections.map((s) => (
-            <div key={s.title} data-reveal="fade" className="rounded-[var(--radius-card)] bg-mist p-7 lg:p-9">
-              <span aria-hidden className="block h-px w-10 bg-teal" />
-              <h2 className="text-h3 mt-6">{s.title}</h2>
+            <div key={s.title} data-reveal="fade" className="relative rounded-[var(--radius-card)] bg-mist p-7 pt-10 lg:p-9 lg:pt-12">
+              <span aria-hidden className="absolute top-5 left-5 size-3.5 border-t border-l border-teal" />
+              <h2 className="text-h3">{s.title}</h2>
               {s.items && s.items.length > 0 ? (
                 <ul className="mt-5 space-y-2 text-charcoal">
                   {s.items.map((it) => (
