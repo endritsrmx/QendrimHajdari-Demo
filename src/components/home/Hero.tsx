@@ -61,7 +61,7 @@ export async function Hero() {
 
           {/* fact cards – only facts from the repository */}
           <div className="hidden gap-3 sm:grid sm:grid-cols-2 xl:w-[31rem]" data-reveal="stagger" data-reveal-start="top 100%">
-            <div data-reveal-item className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-white p-6 text-navy">
+            <div data-reveal-item className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] border border-white/50 bg-white/65 p-6 text-navy backdrop-blur-xl backdrop-saturate-150">
               <p className="text-kicker text-charcoal">{t('cardLocations')}</p>
               <div>
                 <p className="font-num text-[3.25rem] leading-none text-navy">{String(locations.length).padStart(2, '0')}</p>
@@ -75,7 +75,7 @@ export async function Hero() {
                 </ul>
               </div>
             </div>
-            <div data-reveal-item className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-white p-6 text-navy">
+            <div data-reveal-item className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-white/50 bg-white/65 p-6 text-navy backdrop-blur-xl backdrop-saturate-150">
               <p className="text-kicker text-charcoal">{t('cardAreas')}</p>
               <ul className="flex flex-col items-start gap-2">
                 {specialtyGroups.map((g, i) => (
@@ -84,7 +84,7 @@ export async function Hero() {
                       href={{ pathname: '/treatments', hash: g.id }}
                       className={cn(
                         'group inline-flex min-h-9 items-center gap-2 rounded-full py-1 pr-1 pl-3.5 text-[0.8125rem] font-medium text-navy transition-colors',
-                        i === 0 ? 'bg-ice/70' : 'bg-tint hover:bg-ice/60',
+                        i === 0 ? 'bg-ice/80' : 'bg-white/55 hover:bg-white/80',
                       )}
                     >
                       {g.title[locale]}
