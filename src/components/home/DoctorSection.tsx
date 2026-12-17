@@ -12,6 +12,11 @@ import { locations } from '@/config/locations';
 import { treatments } from '@/content/treatments';
 import { brand } from '@/config/brand';
 import { filterRenderable } from '@/lib/content';
+import { MedicalIcon } from '@/components/icons/MedicalIcon';
+import type { MedicalIconName } from '@/components/icons/medical-paths';
+
+/** Orthopaedics · Trauma surgery · Sports medicine – in the order of content/home.ts pillars */
+const PILLAR_ICON: MedicalIconName[] = ['joint', 'bandage', 'foot'];
 
 /** «Rreth mjekut» – a large two-tone statement, then a bento of real facts around the portrait. */
 export async function DoctorSection() {
@@ -60,10 +65,13 @@ export async function DoctorSection() {
               <span className="rounded-full bg-tint px-3 py-1 text-[0.75rem] font-medium text-teal">{pillars.length}</span>
             </div>
             <ul className="space-y-4">
-              {pillars.map((p) => (
-                <li key={p.title.en} className="border-t border-line pt-4">
-                  <p className="font-medium text-navy">{p.title[locale]}</p>
-                  <p className="mt-1 text-[0.875rem] leading-relaxed text-charcoal">{p.text[locale]}</p>
+              {pillars.map((p, i) => (
+                <li key={p.title.en} className="flex gap-4 border-t border-line pt-4">
+                  <MedicalIcon name={PILLAR_ICON[i] ?? 'joint'} badge="tint" className="size-11" />
+                  <span>
+                    <span className="block font-medium text-navy">{p.title[locale]}</span>
+                    <span className="mt-1 block text-[0.875rem] leading-relaxed text-charcoal">{p.text[locale]}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -72,7 +80,10 @@ export async function DoctorSection() {
           {/* locations card – navy */}
           <div data-reveal-item className="on-dark flex flex-col justify-between gap-10 rounded-[var(--radius-card)] bg-navy p-6 text-white lg:row-span-2 lg:p-7">
             <div>
-              <p className="font-num text-[clamp(4rem,3rem+4vw,6.5rem)] leading-none text-white">{String(locations.length).padStart(2, '0')}</p>
+              <div className="flex items-start justify-between gap-4">
+                <p className="font-num text-[clamp(4rem,3rem+4vw,6.5rem)] leading-none text-white">{String(locations.length).padStart(2, '0')}</p>
+                <MedicalIcon name="hospital" badge="white" className="size-14" />
+              </div>
               <p className="mt-4 text-[1.375rem] font-medium tracking-[-0.03em]">{t('factLocations')}</p>
               <p className="mt-2 max-w-[22rem] text-[0.9375rem] leading-relaxed text-ice">{t('factLocationsText')}</p>
             </div>
@@ -99,7 +110,10 @@ export async function DoctorSection() {
             data-reveal-item
             className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-ice/60 p-6 lg:p-7"
           >
-            <p className="font-num text-[clamp(4rem,3rem+4vw,6.5rem)] leading-none text-navy">{String(areas).padStart(2, '0')}</p>
+            <div className="flex items-start justify-between gap-4">
+              <p className="font-num text-[clamp(4rem,3rem+4vw,6.5rem)] leading-none text-navy">{String(areas).padStart(2, '0')}</p>
+              <MedicalIcon name="xray" badge="white" className="size-14" />
+            </div>
             <div>
               <p className="text-[1.375rem] font-medium tracking-[-0.03em] text-navy">{t('factAreas')}</p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-charcoal">{t('factAreasText')}</p>

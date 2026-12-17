@@ -6,6 +6,7 @@ import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { media } from '@/content/media';
+import { GroupIcon } from "@/components/ui/GroupIcon";
 import { PageHero } from "@/components/layout/PageHero";
 import { Illustration } from "@/components/ui/Illustration";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -75,9 +76,14 @@ export default async function TreatmentsPage({ params }: Props) {
                   className="grid-12 gap-y-8 rounded-[var(--radius-media)] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-10 lg:p-12"
                 >
                   <div className="col-span-4 lg:col-span-4">
-                    <span className="font-num text-[0.875rem] text-teal">
-                      {String(gi + 1).padStart(2, "0")}
-                    </span>
+                    <div className="flex items-center gap-4">
+                      <span className="grid size-16 place-items-center rounded-full bg-tint">
+                        <GroupIcon id={g.id} className="size-14" />
+                      </span>
+                      <span className="font-num text-[0.875rem] text-teal">
+                        {String(gi + 1).padStart(2, "0")}
+                      </span>
+                    </div>
                     <h2 id={`group-${g.id}`} className="text-h2 mt-3">
                       {g.title[locale]}
                     </h2>

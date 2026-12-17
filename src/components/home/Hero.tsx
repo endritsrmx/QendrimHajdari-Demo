@@ -9,6 +9,7 @@ import { brand } from '@/config/brand';
 import { locations } from '@/config/locations';
 import { specialtyGroups } from '@/content/specialties';
 import { cn } from '@/lib/cn';
+import { MedicalIcon } from '@/components/icons/MedicalIcon';
 
 /**
  * Full-bleed photographic hero inside a rounded frame. The headline sits on a navy gradient,
@@ -62,7 +63,10 @@ export async function Hero() {
           {/* fact cards – only facts from the repository */}
           <div className="hidden gap-3 sm:grid sm:grid-cols-2 xl:w-[31rem]" data-reveal="stagger" data-reveal-start="top 100%">
             <div data-reveal-item className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] border border-white/30 bg-white/15 p-6 text-white backdrop-blur-md backdrop-saturate-150">
-              <p className="text-kicker text-white/80">{t('cardLocations')}</p>
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-kicker text-white/80">{t('cardLocations')}</p>
+                <MedicalIcon name="hospital" badge="white" className="size-11" />
+              </div>
               <div>
                 <p className="font-num text-[3.25rem] leading-none text-white">{String(locations.length).padStart(2, '0')}</p>
                 <ul className="mt-4 space-y-1 text-[0.875rem] text-white/90">

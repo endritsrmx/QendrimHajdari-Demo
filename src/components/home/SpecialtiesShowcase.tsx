@@ -51,8 +51,8 @@ export async function SpecialtiesShowcase() {
                 <span aria-hidden className="absolute top-5 left-5 size-3.5 border-t border-l border-teal" />
                 <div className="flex items-start justify-between gap-4 pt-6">
                   <h3 className="text-[1.375rem] font-medium tracking-[-0.03em]">{g.title[locale]}</h3>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white">
-                    <GroupIcon id={g.id} />
+                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white">
+                    <GroupIcon id={g.id} className="size-14" />
                   </span>
                 </div>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-charcoal">{g.text[locale]}</p>

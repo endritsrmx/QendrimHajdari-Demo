@@ -6,6 +6,11 @@ import { Section } from '@/components/ui/Section';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { philosophy } from '@/content/home';
 import { filterRenderable } from '@/lib/content';
+import { MedicalIcon } from '@/components/icons/MedicalIcon';
+import type { MedicalIconName } from '@/components/icons/medical-paths';
+
+/** individual assessment · evidence-informed treatment · recovery planning */
+const PHILOSOPHY_ICON: MedicalIconName[] = ['stethoscope', 'record', 'heart-pulse'];
 
 export async function Philosophy({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
   const t = await getTranslations('home.philosophy');
@@ -34,9 +39,10 @@ export async function Philosophy({ headingLevel = 2 }: { headingLevel?: 2 | 3 })
             data-reveal-duration="0.7"
             data-reveal-ease="power3.out"
           >
-            {items.map((p) => (
+            {items.map((p, i) => (
               <li key={p.number} data-reveal-item className="relative border-l border-line py-8 pl-8 lg:pl-12">
                 <span aria-hidden className="absolute top-8 -left-px h-10 w-px bg-teal" />
+                <MedicalIcon name={PHILOSOPHY_ICON[i] ?? 'stethoscope'} badge="tint" className="mb-5 size-12" />
                 <Hi className="text-h3">{p.title[locale]}</Hi>
                 <p className="mt-4 max-w-md text-charcoal">{p.text[locale]}</p>
                 <StatusBadge status={p.status} className="mt-4" />

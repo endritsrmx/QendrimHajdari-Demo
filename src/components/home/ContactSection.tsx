@@ -4,6 +4,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ButtonLink, telHref } from '@/components/ui/Button';
 import { LocationCard } from '@/components/locations/LocationCard';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { MedicalIcon } from '@/components/icons/MedicalIcon';
 import { locations } from '@/config/locations';
 import { brand } from '@/config/brand';
 
@@ -63,7 +64,10 @@ export async function ContactSection() {
             </ButtonLink>
           </div>
           <div className="rounded-[var(--radius-card)] bg-white p-7 shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-10 lg:col-span-7">
-            <h3 className="text-h3">{t('formTitle')}</h3>
+            <div className="flex items-center gap-4">
+              <MedicalIcon name="consult" badge="tint" className="size-12" />
+              <h3 className="text-h3">{t('formTitle')}</h3>
+            </div>
             <div className="mt-6">
               <ContactForm />
             </div>

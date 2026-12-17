@@ -4,9 +4,12 @@ import { Link } from '@/i18n/navigation';
 import { Photo } from '@/components/ui/Photo';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Arrow } from '@/components/ui/Arrow';
+import { MedicalIcon } from '@/components/icons/MedicalIcon';
+import type { MedicalIconName } from '@/components/icons/medical-paths';
 import { media } from '@/content/media';
 
 const STEPS = ['1', '2', '3', '4'] as const;
+const STEP_ICON: Record<(typeof STEPS)[number], MedicalIconName> = { '1': 'stethoscope', '2': 'record', '3': 'scalpel', '4': 'heart-pulse' };
 
 /** «Nga diagnoza te rikthimi aktiv» – photo panel + gradient panel with four step cards and a navy call to action. */
 export async function Journey() {
@@ -37,7 +40,7 @@ export async function Journey() {
               <li key={n} data-reveal-item className="flex min-h-[15rem] flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-white p-6 shadow-[0_1px_0_rgb(12_77_106/0.04)]">
                 <div className="flex items-start justify-between">
                   <p className="font-num text-[1.5rem] leading-none font-medium text-teal">{t('stepLabel', { n })}</p>
-                  <span aria-hidden className="mt-1 size-2 rotate-45 bg-teal" />
+                  <MedicalIcon name={STEP_ICON[n]} badge="tint" className="size-14" />
                 </div>
                 <div>
                   <h3 className="text-[1.125rem] font-medium tracking-[-0.02em]">{t(`steps.${n}.title`)}</h3>

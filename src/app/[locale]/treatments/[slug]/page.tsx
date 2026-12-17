@@ -111,8 +111,8 @@ export default async function TreatmentPage({ params }: Props) {
             <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal="fade" data-reveal-start="top 100%">
               {group && (
                 <span className="glass inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-kicker text-white">
-                  <span className="grid size-8 place-items-center rounded-full bg-white">
-                    <GroupIcon id={group.id} className="size-5" />
+                  <span className="grid size-9 place-items-center rounded-full bg-white">
+                    <GroupIcon id={group.id} className="size-8" />
                   </span>
                   {group.title[locale]}
                 </span>
