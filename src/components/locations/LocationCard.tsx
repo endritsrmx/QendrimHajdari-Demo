@@ -42,7 +42,7 @@ export async function LocationCard({
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-8">
         <p className="text-kicker flex items-center gap-2 text-teal">
-          <MapPin aria-hidden className="size-3.5" strokeWidth={2} />
+          <MapPin aria-hidden className="size-3.5" strokeWidth={1.75} />
           {location.city[locale]}, {location.country[locale]}
         </p>
         <H className="text-h2 mt-3">{location.name}</H>

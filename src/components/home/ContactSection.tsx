@@ -6,7 +6,6 @@ import { LocationCard } from '@/components/locations/LocationCard';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { locations } from '@/config/locations';
 import { brand } from '@/config/brand';
-import { KneeMark } from '@/components/brand/Logo';
 
 /** Locations (Prishtinë & Gjilan) + direct call + the existing contact form. */
 export async function ContactSection() {
@@ -38,16 +37,15 @@ export async function ContactSection() {
 
         <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-12 lg:gap-6">
           <div className="on-dark relative flex flex-col justify-between gap-10 overflow-hidden rounded-[var(--radius-card)] bg-navy p-8 text-ice sm:p-10 lg:col-span-5">
-            <KneeMark tone="ice" strokeWidth={1} className="pointer-events-none absolute -right-24 -bottom-24 size-[22rem] opacity-[0.12]" />
             <div>
-              <p className="text-caps text-ice">{t('callTitle')}</p>
+              <p className="text-[0.9375rem] font-medium text-ice">{t('callTitle')}</p>
               <a
                 href={telHref()}
                 aria-label={tn('callAria', { phone: brand.phone })}
                 className="font-num mt-5 flex items-center gap-4 text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] leading-none text-white hover:text-ice"
               >
                 <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <Phone aria-hidden className="size-6 text-white" strokeWidth={1.5} />
+                  <Phone aria-hidden className="size-6 text-white" strokeWidth={1.75} />
                 </span>
                 {brand.phone}
               </a>

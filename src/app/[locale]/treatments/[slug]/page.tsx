@@ -13,7 +13,6 @@ import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GroupIcon } from '@/components/ui/GroupIcon';
-import { KneeMark } from '@/components/brand/Logo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Illustration } from '@/components/ui/Illustration';
 import { Photo } from '@/components/ui/Photo';
@@ -104,8 +103,6 @@ export default async function TreatmentPage({ params }: Props) {
 
       {/* 1 · Treatment hero – navy frame, white media card */}
       <section aria-labelledby="page-title" className="on-dark frame relative mt-2 bg-navy-deep text-white lg:mt-3">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(110%_90%_at_100%_0%,rgb(12_110_126/0.55),transparent_60%)]" />
-        <KneeMark tone="ice" strokeWidth={0.6} className="pointer-events-none absolute -bottom-40 -left-32 hidden size-[30rem] opacity-[0.08] lg:block" />
         <div className="relative grid gap-10 px-5 pt-32 pb-6 sm:px-8 lg:grid-cols-12 lg:items-end lg:px-12 lg:pt-40 lg:pb-12">
           <div className="lg:col-span-7 lg:pb-4">
             <div data-reveal="fade" data-reveal-start="top 100%">

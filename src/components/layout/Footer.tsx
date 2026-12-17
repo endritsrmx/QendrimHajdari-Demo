@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { legalNav } from '@/config/navigation';
 import { locations } from '@/config/locations';
 import { brand } from '@/config/brand';
-import { KneeMark, Logo } from '@/components/brand/Logo';
+import { Logo } from '@/components/brand/Logo';
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher';
 import { InstagramIcon } from '@/components/ui/InstagramIcon';
 import { ButtonLink, PhoneButton, telHref } from '@/components/ui/Button';
@@ -24,6 +24,7 @@ export async function Footer() {
   const t = await getTranslations('footer');
   const tn = await getTranslations('nav');
   const tc = await getTranslations('common');
+  const th = await getTranslations('home.hero');
   const locale = (await getLocale()) as 'sq' | 'en';
   const year = new Date().getFullYear();
   const linkCls = 'inline-flex min-h-10 items-center text-[0.9375rem] text-ice transition-colors hover:text-white';
@@ -31,13 +32,12 @@ export async function Footer() {
   return (
     <footer id="site-footer" className="on-dark relative px-2 pb-2 text-ice lg:px-3 lg:pb-3">
       <div className="relative overflow-hidden rounded-[1.5rem] bg-navy pb-28 lg:rounded-[var(--radius-frame)] lg:pb-10">
-        <KneeMark tone="ice" strokeWidth={0.6} className="pointer-events-none absolute -top-40 -right-40 size-[42rem] opacity-[0.07]" />
         <div className="container-x relative">
           {/* closing call to action */}
           <div className="flex flex-col gap-8 border-b border-navy-line pt-10 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pt-14 lg:pb-20">
             <div>
-              <p className="text-kicker flex items-center gap-2.5 text-ice"><span aria-hidden className="size-1.5 rotate-45 bg-ice" />{tc('cities')}</p>
-              <p className="text-display mt-4 max-w-[12ch] text-white">{tc('consult')}</p>
+              <p className="text-kicker flex items-center gap-2.5 text-ice"><span aria-hidden className="size-1.5 rotate-45 bg-ice" />{brand.displayName}</p>
+              <p className="text-display mt-4 max-w-[14ch] text-white">{th('locations')}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/book-appointment" variant="light" arrow>
@@ -64,7 +64,7 @@ export async function Footer() {
             </div>
 
             <nav aria-label={tn('treatments')} className="col-span-4 sm:col-span-2 lg:col-span-3 lg:col-start-6">
-              <h2 className="text-caps mb-5 font-sans text-white">{tn('treatments')}</h2>
+              <h2 className="mb-4 text-[0.9375rem] font-medium text-white">{tn('treatments')}</h2>
               <ul>
                 {specialtyGroups.flatMap((g) => g.treatments).map((id) => (
                   <li key={id}>
@@ -77,7 +77,7 @@ export async function Footer() {
             </nav>
 
             <nav aria-label={tn('footerNav')} className="col-span-4 sm:col-span-2 lg:col-span-2">
-              <h2 className="text-caps mb-5 font-sans text-white">{t('navigation')}</h2>
+              <h2 className="mb-4 text-[0.9375rem] font-medium text-white">{t('navigation')}</h2>
               <ul>
                 {PAGES.map((item) => (
                   <li key={item.href}>
@@ -90,7 +90,7 @@ export async function Footer() {
             </nav>
 
             <div className="col-span-4 lg:col-span-2">
-              <h2 className="text-caps mb-5 font-sans text-white">{t('contact')}</h2>
+              <h2 className="mb-4 text-[0.9375rem] font-medium text-white">{t('contact')}</h2>
               <a href={telHref()} className="font-num tap-area text-[1.0625rem] text-white hover:text-ice">
                 {brand.phone}
               </a>

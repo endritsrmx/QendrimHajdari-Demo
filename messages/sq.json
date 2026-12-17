@@ -123,8 +123,8 @@
   "home": {
     "hero": {
       "kicker": "Ortoped & Traumatolog",
-      "line1": "Saktësi në ortopedi.",
-      "line2": "Besim në çdo lëvizje.",
+      "line1": "Saktësi në ortopedi",
+      "line2": "Besim në çdo lëvizje",
       "sub": "Kujdes ortopedik dhe traumatologjik me fokus te gjuri, nyjet dhe lëndimet sportive – me shpjegime të qarta dhe vendime të marra së bashku.",
       "locations": "Konsulta në Prishtinë dhe Gjilan",
       "portraitAlt": "Dr. Qëndrim Hajdari",
@@ -137,7 +137,7 @@
     "doctor": {
       "kicker": "Rreth mjekut",
       "title": "Dr. Qëndrim Hajdari",
-      "lead": "I përkushtuar ndaj kujdesit ortopedik dhe vendimeve të përqendruara te pacienti.",
+      "lead": "I përkushtuar ndaj kujdesit ortopedik dhe vendimeve të përqendruara te pacienti",
       "text": "Çdo pyetje ortopedike meriton kohë dhe një shpjegim të qartë. Qëllimi është të kuptojmë saktë ankesat tuaja, të shpjegojmë me transparencë mundësitë dhe të marrim së bashku vendime që i përshtaten jetës, aktivitetit dhe qëllimeve tuaja.",
       "more": "Më shumë për mjekun",
       "factLocations": "Lokacione",
@@ -151,7 +151,7 @@
     },
     "specialties": {
       "kicker": "Trajtimet",
-      "title": "Trajtim i specializuar, <em>nyje pas nyje.</em>",
+      "title": "Trajtim i specializuar, <em>nyje pas nyje</em>",
       "lead": "Fusha tematike në ortopedi, traumatologji dhe mjekësi sportive. Gama konkrete e trajtimeve konfirmohet individualisht.",
       "all": "Të gjitha trajtimet",
       "tabsLabel": "Fushat sipas nyjes",
@@ -186,7 +186,7 @@
     },
     "insights": {
       "kicker": "Praktika",
-      "title": "Saktësi në sallën e operacionit dhe në trajnim.",
+      "title": "Saktësi në sallën e operacionit dhe në trajnim",
       "lead": "Pamje nga puna e përditshme: ekipi kirurgjikal, salla e operacionit dhe trajnimi praktik në artroplastikën e gjurit."
     },
     "testimonials": {
@@ -195,7 +195,7 @@
     },
     "contact": {
       "kicker": "Lokacionet & kontakti",
-      "title": "Dy lokacione, <em>i njëjti standard kujdesi.</em>",
+      "title": "Dy lokacione, <em>i njëjti standard kujdesi</em>",
       "lead": "Konsulta në Prishtinë dhe Gjilan. Telefononi direkt ose dërgoni një kërkesë – do t’ju kontaktojmë sa më shpejt.",
       "callTitle": "Telefononi direkt",
       "formTitle": "Dërgoni një kërkesë"

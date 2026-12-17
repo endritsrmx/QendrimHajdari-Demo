@@ -15,7 +15,6 @@ import { doctor } from '@/content/doctor';
 import { pillars } from '@/content/home';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ButtonLink, PhoneButton } from '@/components/ui/Button';
-import { Specialty } from '@/components/brand/Logo';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -72,7 +71,7 @@ export default async function AboutPage({ params }: Props) {
               <span className="reveal-mask"><span>Dr. Qëndrim</span></span>
               <span className="reveal-mask"><em className="text-ice">Hajdari</em></span>
             </h1>
-            <Specialty tone="light" className="mt-6" label={tc('specialty')} />
+            <p className="mt-5 text-[1.0625rem] text-ice">{tc('specialty')}</p>
             <p className="text-lead mt-6 max-w-lg text-white/80" data-reveal="fade" data-reveal-delay="0.4" data-reveal-start="top 100%">
               {t('lead')}
             </p>
@@ -94,7 +93,7 @@ export default async function AboutPage({ params }: Props) {
             </h2>
           </div>
           <div className="col-span-4 lg:col-span-5 lg:col-start-8" data-reveal="fade">
-            <p className="font-serif text-[1.5rem] leading-snug text-teal italic lg:text-[1.75rem]">{td('lead')}</p>
+            <p className="text-[1.25rem] leading-snug font-medium tracking-[-0.02em] text-teal lg:text-[1.5rem]">{td('lead')}</p>
             <p className="mt-6 text-charcoal">{td('text')}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {pillars.map((p) => (

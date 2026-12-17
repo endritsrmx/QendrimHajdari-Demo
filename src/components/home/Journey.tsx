@@ -23,7 +23,7 @@ export async function Journey() {
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] bg-[linear-gradient(140deg,var(--color-ice)_0%,var(--color-tint)_42%,#eef3f1_100%)] p-6 sm:p-10 lg:rounded-[var(--radius-frame)] lg:p-14">
+        <div className="rounded-[1.5rem] bg-tint p-6 sm:p-10 lg:rounded-[var(--radius-frame)] lg:p-14">
           <Eyebrow>{t('stepsCount')}</Eyebrow>
           <h2 id="journey-title" className="text-h1 mt-5 max-w-[15ch]" data-reveal="text">
             {t.rich('title', { em: (c) => <em className="text-teal">{c}</em> })}
@@ -36,7 +36,7 @@ export async function Journey() {
             {STEPS.map((n) => (
               <li key={n} data-reveal-item className="flex min-h-[15rem] flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-white p-6 shadow-[0_1px_0_rgb(12_77_106/0.04)]">
                 <div className="flex items-start justify-between">
-                  <p className="font-serif text-[2rem] leading-none text-teal italic">{t('stepLabel', { n })}</p>
+                  <p className="font-num text-[1.5rem] leading-none font-medium text-teal">{t('stepLabel', { n })}</p>
                   <span aria-hidden className="mt-1 size-2 rotate-45 bg-teal" />
                 </div>
                 <div>

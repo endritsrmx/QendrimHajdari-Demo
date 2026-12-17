@@ -39,7 +39,7 @@ export async function DoctorSection() {
             data-reveal-item
             className="group relative min-h-[30rem] overflow-hidden rounded-[var(--radius-card)] bg-tint md:row-span-2 lg:min-h-[38rem]"
           >
-            <Photo photo={media.portraitWhiteCoat} locale={locale} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw" className="transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+            <Photo photo={media.portraitWhiteCoat} locale={locale} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(9_61_85/0.85),transparent)]" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
               <span>
@@ -97,7 +97,7 @@ export async function DoctorSection() {
           {/* treatment areas card – ice gradient */}
           <div
             data-reveal-item
-            className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-[linear-gradient(150deg,var(--color-ice)_0%,var(--color-tint)_55%,var(--color-white)_100%)] p-6 lg:p-7"
+            className="flex flex-col justify-between gap-8 rounded-[var(--radius-card)] bg-ice/60 p-6 lg:p-7"
           >
             <p className="font-num text-[clamp(4rem,3rem+4vw,6.5rem)] leading-none text-navy">{String(areas).padStart(2, '0')}</p>
             <div>

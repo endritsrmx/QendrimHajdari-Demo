@@ -34,13 +34,13 @@ export async function Hero() {
 
       <div className="relative flex min-h-[max(44rem,calc(100svh-1rem))] flex-col justify-end px-5 pt-32 pb-6 sm:px-8 lg:min-h-[max(46rem,calc(100svh-1.5rem))] lg:px-12 lg:pb-12">
         <div className="grid items-end gap-10 xl:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="max-w-[46rem]">
+          <div className="max-w-[50rem]">
             <p className="glass text-kicker inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-white" data-reveal="fade" data-reveal-start="top 100%">
               <span aria-hidden className="size-1.5 rotate-45 bg-ice" />
               <span className="sm:hidden">{tc('specialty')}</span>
               <span className="hidden sm:inline">{t('badge')}</span>
             </p>
-            <h1 id="hero-title" className="text-display mt-6 text-white" data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
+            <h1 id="hero-title" className="text-display mt-6 text-[clamp(2.5rem,1.3rem+3.6vw,4.5rem)] text-white" data-reveal="lines" data-reveal-delay="0.1" data-reveal-start="top 100%">
               <span className="reveal-mask">
                 <span>{t('line1')}</span>
               </span>
@@ -89,7 +89,7 @@ export async function Hero() {
                     >
                       {g.title[locale]}
                       <span aria-hidden className="grid size-7 place-items-center rounded-full bg-ice text-navy transition-transform duration-200 group-hover:rotate-90">
-                        <Plus className="size-3.5" strokeWidth={2} />
+                        <Plus className="size-3.5" strokeWidth={1.75} />
                       </span>
                     </Link>
                   </li>

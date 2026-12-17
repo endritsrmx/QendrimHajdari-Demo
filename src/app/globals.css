@@ -156,12 +156,9 @@
     color: var(--color-navy);
     text-wrap: balance;
   }
-  /* Editorial accent: an italic serif word inside a grotesk headline */
+  /* Accent words inside a headline: colour only, same face, upright */
   :where(h1, h2, h3, h4, .text-display, .text-h1, .text-h2, .text-h3) em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-style: normal;
   }
   .on-dark :where(h1, h2, h3, h4) {
     color: var(--color-white);

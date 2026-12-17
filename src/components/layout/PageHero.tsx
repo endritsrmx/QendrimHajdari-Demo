@@ -5,7 +5,6 @@ import type { Photo as PhotoData } from '@/content/media';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Photo } from '@/components/ui/Photo';
-import { KneeMark } from '@/components/brand/Logo';
 import { Link } from '@/i18n/navigation';
 
 type Href = ComponentProps<typeof Link>['href'];
@@ -46,8 +45,7 @@ export async function PageHero({
         </>
       ) : (
         <>
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,rgb(12_110_126/0.55),transparent_60%)]" />
-          <KneeMark tone="ice" strokeWidth={0.6} className="pointer-events-none absolute -right-24 -bottom-32 hidden size-[34rem] opacity-[0.12] md:block" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
         </>
       )}
 

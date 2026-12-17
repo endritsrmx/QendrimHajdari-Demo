@@ -105,7 +105,7 @@ export function MenuOverlay({
           <div className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {specialtyGroups.map((g) => (
               <div key={g.id}>
-                <p className="font-serif text-[1.25rem] text-navy">{g.title[locale]}</p>
+                <p className="text-[1.125rem] font-medium tracking-[-0.02em] text-navy">{g.title[locale]}</p>
                 <ul className="mt-1.5">
                   {g.treatments.map((tid) => {
                     const slug = treatmentSlugs[tid][locale];
@@ -139,7 +139,7 @@ export function MenuOverlay({
                     href={item.href}
                     onClick={onClose}
                     aria-current={active ? 'page' : undefined}
-                    className={cn('flex min-h-14 items-center font-serif text-[1.625rem]', active ? 'text-teal' : 'text-navy')}
+                    className={cn('flex min-h-14 items-center text-[1.5rem] font-medium tracking-[-0.03em]', active ? 'text-teal' : 'text-navy')}
                   >
                     {t(item.key)}
                   </Link>

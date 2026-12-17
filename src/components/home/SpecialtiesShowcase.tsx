@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
-import { ButtonLink } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Arrow } from '@/components/ui/Arrow';
 import { GroupIcon } from '@/components/ui/GroupIcon';
@@ -80,9 +79,6 @@ export async function SpecialtiesShowcase() {
           </ul>
         )}
 
-        <div className="mt-10 flex justify-center">
-          <ButtonLink href="/book-appointment">{tc('consult')}</ButtonLink>
-        </div>
       </div>
     </section>
   );
