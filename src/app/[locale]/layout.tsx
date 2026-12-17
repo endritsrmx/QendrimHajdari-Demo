@@ -17,9 +17,15 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
+  // the status bar sits on the page background above the framed hero – light only, no dark theme
+  themeColor: '#F7FAFB',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
+  // paint under the notch / home indicator; fixed UI pads itself with env(safe-area-inset-*)
+  viewportFit: 'cover',
+  // Android: the software keyboard shrinks the layout viewport, so the form stays in view
+  interactiveWidget: 'resizes-content',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

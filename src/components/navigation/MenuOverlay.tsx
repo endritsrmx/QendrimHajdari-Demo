@@ -95,7 +95,7 @@ export function MenuOverlay({
       ref={rootRef}
       id={id}
       className={cn(
-        'fixed inset-x-0 top-0 bottom-0 z-40 overflow-y-auto overscroll-contain bg-white pt-[4.5rem] transition-[opacity,transform] duration-300 ease-[var(--ease-drawer)] lg:pt-[5.25rem]',
+        'fixed inset-x-0 top-0 bottom-0 z-40 overflow-y-auto overscroll-contain bg-white pt-[calc(5rem+env(safe-area-inset-top,0px))] pb-[env(safe-area-inset-bottom,0px)] transition-[opacity,transform] duration-300 ease-[var(--ease-drawer)] lg:pt-[calc(6rem+env(safe-area-inset-top,0px))]',
         shown ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0',
       )}
     >

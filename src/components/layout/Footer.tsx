@@ -30,7 +30,7 @@ export async function Footer() {
   const linkCls = 'inline-flex min-h-10 items-center text-[0.9375rem] text-ice transition-colors hover:text-white';
 
   return (
-    <footer id="site-footer" className="on-dark relative px-2 pb-2 text-ice lg:px-3 lg:pb-3">
+    <footer id="site-footer" className="on-dark relative px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] text-ice lg:px-3 lg:pb-3">
       <div className="relative overflow-hidden rounded-[1.5rem] bg-navy pb-28 lg:rounded-[var(--radius-frame)] lg:pb-10">
         <div className="container-x relative">
           {/* closing call to action */}

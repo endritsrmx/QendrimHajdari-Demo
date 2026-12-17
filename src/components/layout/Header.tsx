@@ -96,7 +96,10 @@ export function Header() {
 
   return (
     <header id="site-header" className="fixed inset-x-0 top-0 z-50 transition-opacity duration-300">
-      <div className="relative z-50 px-3 pt-3 transition-[padding] duration-300 lg:px-6 lg:pt-5" style={scrolled ? { paddingTop: '0.75rem' } : undefined}>
+      <div
+        className="relative z-50 px-[max(0.75rem,env(safe-area-inset-left,0px))] pt-[calc(0.75rem+env(safe-area-inset-top,0px))] transition-[padding] duration-300 lg:px-6 lg:pt-[calc(1.25rem+env(safe-area-inset-top,0px))]"
+        style={scrolled ? { paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))' } : undefined}
+      >
         <div
           className={cn(
             'mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 rounded-full bg-white/95 pr-2 pl-4 backdrop-blur-md transition-shadow duration-300 lg:h-[4.25rem] lg:gap-8 lg:pl-6',
